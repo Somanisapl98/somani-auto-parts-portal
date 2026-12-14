@@ -3,7 +3,7 @@ const API_BASE = 'https://func-sapl-parts-api-dev-h6fsevdbe3gfg7cx.centralindia-
 const HERO_4K_SLIDES = [
   {
     url: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=85&fm=webp',
-    kicker: '27+ Years of Excellence • Heavy Trucks & 4-Wheeler OEM Spares'
+    kicker: 'Precision 4-Wheeler & Commercial Engines • Raipur HQ & 10 Branches'
   },
   {
     url: 'https://images.unsplash.com/photo-1593142927747-8c1b758967a6?auto=format&fit=crop&w=1920&q=85&fm=webp',
@@ -11,7 +11,7 @@ const HERO_4K_SLIDES = [
   },
   {
     url: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=85&fm=webp',
-    kicker: 'Heavy Commercial Fleets & 4-Wheelers • Raipur HQ & 10 Branches'
+    kicker: 'Heavy Commercial Trucks & 4-Wheeler OEM Spares • 27+ Years'
   },
   {
     url: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1920&q=85&fm=webp',
@@ -3558,59 +3558,8 @@ window.toggleCorporateMenu = toggleCorporateMenu;
 window.handleStaffSecretTap = handleStaffSecretTap;
 
 // ---------------------------------------------------------------------------
-// 8K AUTOMOTIVE MOTION ENGINE (Canvas Speed-Streaks, 3D Tilt, Interactive Stage)
+// 8K AUTOMOTIVE MOTION ENGINE v4 (Canvas Speed-Streaks, 3D Tilt, Mobile Dock)
 // ---------------------------------------------------------------------------
-const HERO_STAGE_DECK = [
-  {
-    tag: 'OEM DIESEL ENGINE',
-    title: 'Heavy Truck & 4W Powertrain',
-    url: 'https://images.unsplash.com/photo-1593142927747-8c1b758967a6?auto=format&fit=crop&w=1400&q=85&fm=webp'
-  },
-  {
-    tag: 'PG3 • DRIVELINE',
-    title: 'Precision Gearbox & Axle Aggregates',
-    url: 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1400&q=85&fm=webp'
-  },
-  {
-    tag: 'PG6 • LUBRICANTS',
-    title: 'Heavy-Duty Engine Oils & Greases',
-    url: 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1400&q=85&fm=webp'
-  },
-  {
-    tag: '4-WHEELERS & LCV',
-    title: 'Brakes, Bearings & Suspension Kits',
-    url: 'https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1400&q=85&fm=webp'
-  }
-];
-
-let heroStageIdx = 0;
-
-function setHeroStageCard(idx) {
-  heroStageIdx = ((idx % HERO_STAGE_DECK.length) + HERO_STAGE_DECK.length) % HERO_STAGE_DECK.length;
-  const item = HERO_STAGE_DECK[heroStageIdx];
-  const img = document.getElementById('heroStageImg');
-  const tag = document.getElementById('heroStageTag');
-  const title = document.getElementById('heroStageTitle');
-  if (img) {
-    img.style.opacity = '0.25';
-    img.style.transform = 'scale(1.12)';
-    setTimeout(() => {
-      img.src = item.url;
-      img.style.opacity = '1';
-      img.style.transform = 'scale(1.03)';
-    }, 170);
-  }
-  if (tag) tag.textContent = item.tag;
-  if (title) title.textContent = item.title;
-  document.querySelectorAll('.stage-tab-btn').forEach(btn => {
-    const active = Number(btn.getAttribute('data-stage-btn')) === heroStageIdx;
-    btn.className = active
-      ? 'stage-tab-btn px-2 py-2 rounded-xl border border-red-500/70 bg-red-600/25 text-[10px] font-extrabold uppercase text-white transition cursor-pointer'
-      : 'stage-tab-btn px-2 py-2 rounded-xl border border-white/10 bg-white/5 hover:border-red-500/50 text-[10px] font-extrabold uppercase text-slate-300 transition cursor-pointer';
-  });
-}
-window.setHeroStageCard = setHeroStageCard;
-
 function heroQuickSearchSubmit(e) {
   if (e && e.preventDefault) e.preventDefault();
   const inp = document.getElementById('heroQuickSearchInput');
@@ -3623,6 +3572,18 @@ function heroQuickSearchSubmit(e) {
 }
 window.heroQuickSearchSubmit = heroQuickSearchSubmit;
 
+function focusHeroQuickSearch() {
+  openCorporateHome();
+  setTimeout(() => {
+    const inp = document.getElementById('heroQuickSearchInput');
+    if (inp) {
+      inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      inp.focus();
+    }
+  }, 180);
+}
+window.focusHeroQuickSearch = focusHeroQuickSearch;
+
 function initHeroSpeedCanvas() {
   const canvas = document.getElementById('heroMotionCanvas');
   if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -3630,6 +3591,9 @@ function initHeroSpeedCanvas() {
   if (!ctx) return;
 
   let w = 0, h = 0;
+  const isMobile = window.innerWidth < 768;
+  const particleCount = isMobile ? 22 : 42;
+  const streakCount = isMobile ? 5 : 10;
   const particles = [];
   const streaks = [];
 
@@ -3641,31 +3605,30 @@ function initHeroSpeedCanvas() {
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1 + Math.random() * 2.2,
-      vx: 0.35 + Math.random() * 0.9,
-      vy: (Math.random() - 0.5) * 0.28,
-      red: Math.random() > 0.35,
+      r: 0.9 + Math.random() * 2.1,
+      vx: 0.35 + Math.random() * 0.95,
+      vy: (Math.random() - 0.5) * 0.3,
+      red: Math.random() > 0.3,
       a: 0.25 + Math.random() * 0.55
     });
   }
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < streakCount; i++) {
     streaks.push({
       x: Math.random() * w,
       y: 40 + Math.random() * Math.max(200, h - 80),
-      len: 70 + Math.random() * 140,
-      speed: 2.2 + Math.random() * 3.8,
-      a: 0.12 + Math.random() * 0.24
+      len: 75 + Math.random() * 160,
+      speed: 2.4 + Math.random() * 4.0,
+      a: 0.14 + Math.random() * 0.26
     });
   }
 
   function frame() {
     ctx.clearRect(0, 0, w, h);
 
-    // Racing crimson highway speed streaks
     for (let i = 0; i < streaks.length; i++) {
       const s = streaks[i];
       s.x += s.speed;
@@ -3685,7 +3648,6 @@ function initHeroSpeedCanvas() {
       ctx.stroke();
     }
 
-    // Floating metallic & crimson spark embers
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx;
@@ -3716,14 +3678,19 @@ function initMotionEffects() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
     reveals.forEach(el => io.observe(el));
+    setTimeout(() => {
+      reveals.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) el.classList.add('is-visible');
+      });
+    }, 900);
   } else {
     reveals.forEach(el => el.classList.add('is-visible'));
   }
 
-  // Interactive crimson spotlight + subtle 3D perspective tilt on bento cards
   document.querySelectorAll('.motion-bento-card').forEach(card => {
     const isTilt = card.classList.contains('motion-tilt-card');
     card.addEventListener('pointermove', e => {
@@ -3733,9 +3700,9 @@ function initMotionEffects() {
       card.style.setProperty('--mx', `${x}px`);
       card.style.setProperty('--my', `${y}px`);
       if (isTilt && window.innerWidth >= 1024) {
-        const rx = ((y / rect.height) - 0.5) * -5.5;
-        const ry = ((x / rect.width) - 0.5) * 5.5;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        const rx = ((y / rect.height) - 0.5) * -5.0;
+        const ry = ((x / rect.width) - 0.5) * 5.0;
+        card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
       }
     });
     if (isTilt) {
@@ -3745,21 +3712,11 @@ function initMotionEffects() {
     }
   });
 
-  // Sticky header scroll elevation
   const hdr = document.getElementById('mainSiteHeader');
   if (hdr) {
     const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 18);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-  }
-
-  // Auto-cycle the 4-part Hero Stage every 4.5 seconds
-  HERO_STAGE_DECK.forEach(item => {
-    const pre = new Image();
-    pre.src = item.url;
-  });
-  if (document.getElementById('heroStageImg')) {
-    setInterval(() => setHeroStageCard(heroStageIdx + 1), 4500);
   }
 
   initHeroSpeedCanvas();
