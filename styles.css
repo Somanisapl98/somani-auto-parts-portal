@@ -1,18 +1,17 @@
 /* ==========================================================================
-   SOMANI AUTO PVT. LTD. — MOTION.AI-INSPIRED BLACK & RED PORTAL (v20261214)
-   Obsidian Carbon Surfaces + Racing Crimson Accents + 60fps GPU Motion
+   SOMANI AUTO PVT. LTD. — 8K AUTOMOTIVE BLACK & RED MOTION PORTAL (v3)
+   60fps GPU Animations, 3D Tilt Stage, Kinetic Showreel & Full Dark Footer
    ========================================================================== */
 
 :root {
   --sa-bg: #040406;
-  --sa-surface: #0b0c10;
-  --sa-surface-2: #12141c;
-  --sa-surface-3: #191c26;
+  --sa-surface: #0a0b10;
+  --sa-surface-2: #11131b;
+  --sa-surface-3: #181b26;
   --sa-border: rgba(255, 255, 255, 0.09);
-  --sa-border-red: rgba(239, 68, 68, 0.48);
   --sa-red: #dc2626;
   --sa-red-bright: #ef4444;
-  --sa-red-glow: rgba(220, 38, 38, 0.42);
+  --sa-red-glow: rgba(239, 68, 68, 0.48);
   --sa-text: #f8fafc;
   --sa-text-muted: #94a3b8;
 }
@@ -29,36 +28,64 @@ body {
   overflow-x: hidden;
 }
 
-/* Smooth GPU Ken Burns Hero Layers */
+/* Cinematic Ken Burns 8K Hero Layers */
 .bg-4k-layer {
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   will-change: transform, opacity;
-  transition: background-image 0.9s ease-in-out, opacity 1.15s ease-in-out, transform 8.5s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: contrast(1.08) saturate(1.12);
+  transition: background-image 0.8s ease-in-out, opacity 1.2s ease-in-out, transform 9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Motion.ai Precision Grid + Floating Crimson Orbs */
+/* Precision Carbon Grid & Ambient Crimson Rim Orbs */
 .motion-carbon-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 46px 46px;
 }
 
 @keyframes motionPulseGlow {
-  0%, 100% { opacity: 0.38; transform: translate3d(0, 0, 0) scale(1); }
-  50% { opacity: 0.72; transform: translate3d(14px, -12px, 0) scale(1.1); }
+  0%, 100% { opacity: 0.36; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.72; transform: translate3d(16px, -12px, 0) scale(1.12); }
 }
 
 .motion-red-orb {
-  background: radial-gradient(circle, rgba(220, 38, 38, 0.46) 0%, rgba(185, 28, 28, 0.14) 44%, transparent 72%);
-  filter: blur(48px);
-  animation: motionPulseGlow 7.5s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.5) 0%, rgba(153, 27, 27, 0.16) 44%, transparent 72%);
+  filter: blur(52px);
+  animation: motionPulseGlow 7s ease-in-out infinite;
   pointer-events: none;
 }
 
-/* Animated Conic/Border Shimmer for Hero Command Bar */
+/* Rotating 3D Precision Mechanical Rings in Hero Showcase Stage */
+@keyframes spinSlowCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spinSlowCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes scanBeam {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.85; }
+  100% { transform: translateY(420%); opacity: 0; }
+}
+@keyframes heroProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.spin-gear-cw { animation: spinSlowCW 26s linear infinite; transform-origin: center; }
+.spin-gear-ccw { animation: spinSlowCCW 18s linear infinite; transform-origin: center; }
+.stage-scan-line {
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.85), rgba(255, 255, 255, 0.9), rgba(239, 68, 68, 0.85), transparent);
+  animation: scanBeam 4.2s ease-in-out infinite;
+}
+
+/* Animated Glowing Command Bar Shell */
 @keyframes motionBeamSlide {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
@@ -67,37 +94,37 @@ body {
 .motion-cmd-shell {
   position: relative;
   padding: 1.5px;
-  border-radius: 1.25rem;
-  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(239,68,68,0.85), rgba(255,255,255,0.22), rgba(220,38,38,0.75), rgba(255,255,255,0.12));
+  border-radius: 1.15rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(239,68,68,0.92), rgba(255,255,255,0.28), rgba(220,38,38,0.82), rgba(255,255,255,0.14));
   background-size: 200% 100%;
-  animation: motionBeamSlide 5s linear infinite;
-  box-shadow: 0 20px 50px -20px rgba(220, 38, 38, 0.55);
+  animation: motionBeamSlide 4.5s linear infinite;
+  box-shadow: 0 20px 50px -20px rgba(220, 38, 38, 0.65);
 }
 
 .motion-cmd-inner {
-  background: rgba(9, 10, 15, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: calc(1.25rem - 1.5px);
+  background: rgba(8, 9, 14, 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: calc(1.15rem - 1.5px);
 }
 
-/* Hero Kinetic Headline Entrance */
+/* Hero Kinetic Entrance */
 @keyframes motionFadeUp {
-  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-.motion-hero-in { animation: motionFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.motion-hero-in { animation: motionFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .motion-delay-1 { animation-delay: 0.08s; }
-.motion-delay-2 { animation-delay: 0.18s; }
-.motion-delay-3 { animation-delay: 0.28s; }
-.motion-delay-4 { animation-delay: 0.38s; }
+.motion-delay-2 { animation-delay: 0.16s; }
+.motion-delay-3 { animation-delay: 0.25s; }
+.motion-delay-4 { animation-delay: 0.34s; }
 
 /* Scroll-Triggered Reveals */
 .motion-reveal {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 .motion-reveal.is-visible {
@@ -105,17 +132,21 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
-/* Infinite OEM Partner Marquee */
+/* Infinite OEM Marquee + Dual-Direction 8K Parts Showreel */
 @keyframes motionMarquee {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes motionMarqueeReverse {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 .motion-marquee-wrap {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
 
 .motion-marquee-track {
@@ -125,19 +156,26 @@ body {
   animation: motionMarquee 26s linear infinite;
   will-change: transform;
 }
-
-.motion-marquee-wrap:hover .motion-marquee-track {
+.motion-reel-track {
+  display: flex;
+  width: max-content;
+  gap: 1.15rem;
+  animation: motionMarqueeReverse 38s linear infinite;
+  will-change: transform;
+}
+.motion-marquee-wrap:hover .motion-marquee-track,
+.motion-marquee-wrap:hover .motion-reel-track {
   animation-play-state: paused;
 }
 
-/* Interactive Cursor-Spotlight & Subtle 3D Tilt Bento Cards */
+/* Interactive 3D Tilt & Cursor-Spotlight Bento Cards */
 .motion-bento-card {
   position: relative;
-  background: linear-gradient(155deg, rgba(20, 22, 31, 0.94) 0%, rgba(9, 10, 14, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  background: linear-gradient(155deg, rgba(18, 20, 29, 0.94) 0%, rgba(8, 9, 13, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   overflow: hidden;
   transform-style: preserve-3d;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.26s ease, box-shadow 0.3s ease;
 }
 
 .motion-bento-card::before {
@@ -145,14 +183,14 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    440px circle at var(--mx, 50%) var(--my, 20%),
-    rgba(239, 68, 68, 0.22),
+    460px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(239, 68, 68, 0.24),
     transparent 60%
   );
   opacity: 0;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.25s ease;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .motion-bento-card::after {
@@ -165,14 +203,13 @@ body {
   background: linear-gradient(90deg, transparent, #ef4444, #ffffff, #ef4444, transparent);
   transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 @media (hover: hover) {
   .motion-bento-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(239, 68, 68, 0.52);
-    box-shadow: 0 24px 48px -18px rgba(220, 38, 38, 0.36), 0 0 0 1px rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.58);
+    box-shadow: 0 26px 52px -18px rgba(220, 38, 38, 0.42), 0 0 0 1px rgba(239, 68, 68, 0.22);
   }
   .motion-bento-card:hover::before { opacity: 1; }
   .motion-bento-card:hover::after { left: 100%; }
@@ -183,25 +220,25 @@ body {
   position: relative;
   overflow: hidden;
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
-  box-shadow: 0 10px 28px -8px rgba(220, 38, 38, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px -8px rgba(220, 38, 38, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
 }
 .motion-red-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px -8px rgba(239, 68, 68, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  filter: brightness(1.06);
+  box-shadow: 0 18px 40px -8px rgba(239, 68, 68, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  filter: brightness(1.07);
 }
 
-/* Metallic Crimson Gradient Accent Text */
+/* Metallic Crimson Headline Text */
 .motion-red-text {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ef4444 45%, #dc2626 100%);
+  background: linear-gradient(135deg, #ff7070 0%, #ef4444 42%, #dc2626 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Floating Dark Glass Sticky Header */
 .motion-header {
-  background: rgba(5, 5, 8, 0.82) !important;
+  background: rgba(5, 5, 8, 0.8) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.085) !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -209,28 +246,81 @@ body {
 }
 .motion-header.is-scrolled {
   background: rgba(4, 4, 6, 0.96) !important;
-  box-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(220, 38, 38, 0.28);
+  box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(220, 38, 38, 0.3);
 }
 
 /* ==========================================================================
-   FULL PORTAL BLACK & RED THEME OVERRIDES (Shop, Modals, Admin, Branches)
+   FULL PORTAL BLACK & RED OVERRIDES (Branches, Stats Strip, Footer, Shop)
+   Eliminates ALL leftover bright blue banners & white footers!
    ========================================================================== */
 body.motion-black-portal .white-card {
-  background: linear-gradient(160deg, #11131a 0%, #0a0b10 100%) !important;
+  background: linear-gradient(160deg, #11131a 0%, #090a0f 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   color: #f8fafc !important;
   transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
-
 @media (hover: hover) {
   body.motion-black-portal .white-card:hover {
-    border-color: rgba(239, 68, 68, 0.52) !important;
-    box-shadow: 0 16px 34px -12px rgba(220, 38, 38, 0.34) !important;
+    border-color: rgba(239, 68, 68, 0.55) !important;
+    box-shadow: 0 16px 34px -12px rgba(220, 38, 38, 0.36) !important;
     transform: translateY(-3px);
   }
 }
 
-/* Convert light Tailwind cards/surfaces inside Shop, Branches, Admin & Modals to Obsidian */
+/* Eliminate Legacy Blue Stats Banner -> Dramatic Crimson-Obsidian Telemetry Band */
+body.motion-black-portal .bg-\[\#0B4F9F\],
+body.motion-black-portal .bg-\[\#1B569E\],
+body.motion-black-portal .bg-\[\#0072CE\],
+body.motion-black-portal .bg-blue-900,
+body.motion-black-portal .bg-blue-800,
+body.motion-black-portal .bg-blue-700,
+body.motion-black-portal .bg-sky-900 {
+  background: linear-gradient(135deg, #0b0c12 0%, #24080b 50%, #0b0c12 100%) !important;
+  border-top: 1px solid rgba(239, 68, 68, 0.35) !important;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+
+/* Eliminate Legacy Pure-White Footer -> Sleek Matte Obsidian Footer */
+body.motion-black-portal footer,
+body.motion-black-portal footer.bg-white,
+body.motion-black-portal #branchNetwork footer,
+body.motion-black-portal #corporateFrontPage footer {
+  background-color: #040406 !important;
+  color: #cbd5e1 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+body.motion-black-portal footer h1,
+body.motion-black-portal footer h2,
+body.motion-black-portal footer h3,
+body.motion-black-portal footer h4,
+body.motion-black-portal footer strong,
+body.motion-black-portal footer .text-slate-900,
+body.motion-black-portal footer .text-slate-800 {
+  color: #ffffff !important;
+}
+body.motion-black-portal footer p,
+body.motion-black-portal footer li,
+body.motion-black-portal footer span,
+body.motion-black-portal footer .text-slate-600,
+body.motion-black-portal footer .text-slate-500 {
+  color: #94a3b8 !important;
+}
+body.motion-black-portal footer a,
+body.motion-black-portal footer button,
+body.motion-black-portal .text-\[\#0072CE\],
+body.motion-black-portal .text-\[\#0B4F9F\] {
+  color: #f87171 !important;
+}
+body.motion-black-portal footer a:hover,
+body.motion-black-portal footer button:hover {
+  color: #ef4444 !important;
+}
+body.motion-black-portal footer .border-slate-200,
+body.motion-black-portal footer .border-slate-100 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Convert light Tailwind surfaces inside Shop, Branches, Admin & Modals to Obsidian */
 body.motion-black-portal #shopPortalView .bg-white,
 body.motion-black-portal #branchNetwork .bg-white,
 body.motion-black-portal #adminView .bg-white,
@@ -243,11 +333,15 @@ body.motion-black-portal #adminPartActionModal .bg-white {
   color: #f1f5f9 !important;
 }
 
-/* Preserve crisp white logo pods so brand marks stay vivid */
+/* Preserve crisp white logo pods where needed, and dark pod for DRiV */
 body.motion-black-portal .sa-keep-white,
 body.motion-black-portal .sa-logo-pod {
   background-color: #ffffff !important;
   color: #0f172a !important;
+}
+body.motion-black-portal .sa-logo-pod-dark {
+  background-color: #050609 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 body.motion-black-portal #shopPortalView .bg-slate-50,
@@ -264,10 +358,9 @@ body.motion-black-portal #productDetailModal .bg-slate-50,
 body.motion-black-portal #cartDrawer .bg-slate-50,
 body.motion-black-portal #dealerAuthModal .bg-slate-50,
 body.motion-black-portal #adminAuthModal .bg-slate-50 {
-  background-color: #0a0b10 !important;
+  background-color: #090a0f !important;
 }
 
-/* Dark-theme Borders */
 body.motion-black-portal #shopPortalView .border-slate-100,
 body.motion-black-portal #shopPortalView .border-slate-200,
 body.motion-black-portal #shopPortalView .border-slate-300,
@@ -334,7 +427,7 @@ body.motion-black-portal #adminAuthModal .text-slate-500 {
   color: #94a3b8 !important;
 }
 
-/* Soft Tinted Badges & Status Banners Adapted for Dark Mode */
+/* Badges & Inputs on Dark Theme */
 body.motion-black-portal .bg-blue-50,
 body.motion-black-portal .bg-orange-50 {
   background-color: rgba(220, 38, 38, 0.14) !important;
@@ -359,13 +452,10 @@ body.motion-black-portal .bg-rose-50 {
 }
 body.motion-black-portal .text-emerald-700,
 body.motion-black-portal .text-emerald-800,
-body.motion-black-portal .text-emerald-900 {
-  color: #6ee7b7 !important;
-}
+body.motion-black-portal .text-emerald-900 { color: #6ee7b7 !important; }
 body.motion-black-portal .text-amber-900 { color: #fde68a !important; }
 body.motion-black-portal .text-rose-700 { color: #fda4af !important; }
 
-/* Inputs, Selects & Textareas on Dark Theme */
 body.motion-black-portal input:not([type="checkbox"]):not([type="radio"]):not(.motion-bare-input),
 body.motion-black-portal select,
 body.motion-black-portal textarea {
@@ -374,9 +464,7 @@ body.motion-black-portal textarea {
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 body.motion-black-portal input::placeholder,
-body.motion-black-portal textarea::placeholder {
-  color: #64748b !important;
-}
+body.motion-black-portal textarea::placeholder { color: #64748b !important; }
 body.motion-black-portal input:not(.motion-bare-input):focus,
 body.motion-black-portal select:focus,
 body.motion-black-portal textarea:focus {
@@ -385,7 +473,6 @@ body.motion-black-portal textarea:focus {
   outline: none;
 }
 
-/* Product Image Framing */
 body.motion-black-portal #productGrid img,
 body.motion-black-portal #productTableWrap img,
 body.motion-black-portal #pdMainImg,
@@ -393,7 +480,7 @@ body.motion-black-portal #adminPartsTableWrap img {
   background-color: #161924;
 }
 
-/* Scrollbar & Utilities */
+/* Scrollbar & Lightbox */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -404,7 +491,7 @@ body.motion-black-portal #adminPartsTableWrap img {
 .modal-animate { animation: modalSlideIn 0.22s ease-out forwards; }
 
 ::-webkit-scrollbar { width: 7px; height: 7px; }
-::-webkit-scrollbar-track { background: #07080c; }
+::-webkit-scrollbar-track { background: #06070a; }
 ::-webkit-scrollbar-thumb { background: #262936; border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
 
@@ -422,13 +509,14 @@ body.motion-black-portal #adminPartsTableWrap img {
 
 @media (prefers-reduced-motion: reduce) {
   .motion-marquee-track,
+  .motion-reel-track,
   .motion-red-orb,
   .motion-hero-in,
-  .motion-cmd-shell {
+  .motion-cmd-shell,
+  .spin-gear-cw,
+  .spin-gear-ccw,
+  .stage-scan-line {
     animation: none !important;
   }
-  .motion-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  .motion-reveal { opacity: 1 !important; transform: none !important; }
 }

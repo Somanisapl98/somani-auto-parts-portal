@@ -2,20 +2,20 @@ const API_BASE = 'https://func-sapl-parts-api-dev-h6fsevdbe3gfg7cx.centralindia-
 
 const HERO_4K_SLIDES = [
   {
-    url: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1440&q=75&fm=webp',
+    url: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=85&fm=webp',
     kicker: '27+ Years of Excellence • Heavy Trucks & 4-Wheeler OEM Spares'
   },
   {
-    url: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1440&q=75&fm=webp',
+    url: 'https://images.unsplash.com/photo-1593142927747-8c1b758967a6?auto=format&fit=crop&w=1920&q=85&fm=webp',
     kicker: 'Tata • Cummins • Holset • JOST • RSB • SKF • DRiV • Uno Minda'
   },
   {
-    url: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1440&q=75&fm=webp',
-    kicker: 'Precision 4-Wheeler & Commercial Engines • Raipur HQ & 10 Branches'
+    url: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=85&fm=webp',
+    kicker: 'Heavy Commercial Fleets & 4-Wheelers • Raipur HQ & 10 Branches'
   },
   {
-    url: 'assets/images/hero-parts.jpg',
-    kicker: 'Genuine Spare Parts, Heavy-Duty Oils & Legacy Illiquid Stock'
+    url: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1920&q=85&fm=webp',
+    kicker: 'Genuine Engine Spares, Heavy-Duty Oils & Legacy Illiquid Stock'
   }
 ];
 
@@ -3558,8 +3558,59 @@ window.toggleCorporateMenu = toggleCorporateMenu;
 window.handleStaffSecretTap = handleStaffSecretTap;
 
 // ---------------------------------------------------------------------------
-// MOTION.AI BLACK & RED ENGINE (Scroll Reveals, Spotlight, Hero Quick-Search)
+// 8K AUTOMOTIVE MOTION ENGINE (Canvas Speed-Streaks, 3D Tilt, Interactive Stage)
 // ---------------------------------------------------------------------------
+const HERO_STAGE_DECK = [
+  {
+    tag: 'OEM DIESEL ENGINE',
+    title: 'Heavy Truck & 4W Powertrain',
+    url: 'https://images.unsplash.com/photo-1593142927747-8c1b758967a6?auto=format&fit=crop&w=1400&q=85&fm=webp'
+  },
+  {
+    tag: 'PG3 • DRIVELINE',
+    title: 'Precision Gearbox & Axle Aggregates',
+    url: 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1400&q=85&fm=webp'
+  },
+  {
+    tag: 'PG6 • LUBRICANTS',
+    title: 'Heavy-Duty Engine Oils & Greases',
+    url: 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1400&q=85&fm=webp'
+  },
+  {
+    tag: '4-WHEELERS & LCV',
+    title: 'Brakes, Bearings & Suspension Kits',
+    url: 'https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1400&q=85&fm=webp'
+  }
+];
+
+let heroStageIdx = 0;
+
+function setHeroStageCard(idx) {
+  heroStageIdx = ((idx % HERO_STAGE_DECK.length) + HERO_STAGE_DECK.length) % HERO_STAGE_DECK.length;
+  const item = HERO_STAGE_DECK[heroStageIdx];
+  const img = document.getElementById('heroStageImg');
+  const tag = document.getElementById('heroStageTag');
+  const title = document.getElementById('heroStageTitle');
+  if (img) {
+    img.style.opacity = '0.25';
+    img.style.transform = 'scale(1.12)';
+    setTimeout(() => {
+      img.src = item.url;
+      img.style.opacity = '1';
+      img.style.transform = 'scale(1.03)';
+    }, 170);
+  }
+  if (tag) tag.textContent = item.tag;
+  if (title) title.textContent = item.title;
+  document.querySelectorAll('.stage-tab-btn').forEach(btn => {
+    const active = Number(btn.getAttribute('data-stage-btn')) === heroStageIdx;
+    btn.className = active
+      ? 'stage-tab-btn px-2 py-2 rounded-xl border border-red-500/70 bg-red-600/25 text-[10px] font-extrabold uppercase text-white transition cursor-pointer'
+      : 'stage-tab-btn px-2 py-2 rounded-xl border border-white/10 bg-white/5 hover:border-red-500/50 text-[10px] font-extrabold uppercase text-slate-300 transition cursor-pointer';
+  });
+}
+window.setHeroStageCard = setHeroStageCard;
+
 function heroQuickSearchSubmit(e) {
   if (e && e.preventDefault) e.preventDefault();
   const inp = document.getElementById('heroQuickSearchInput');
@@ -3571,6 +3622,87 @@ function heroQuickSearchSubmit(e) {
   }
 }
 window.heroQuickSearchSubmit = heroQuickSearchSubmit;
+
+function initHeroSpeedCanvas() {
+  const canvas = document.getElementById('heroMotionCanvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0, h = 0;
+  const particles = [];
+  const streaks = [];
+
+  function resize() {
+    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 640 };
+    w = canvas.width = Math.max(320, Math.floor(rect.width));
+    h = canvas.height = Math.max(320, Math.floor(rect.height));
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  for (let i = 0; i < 36; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1 + Math.random() * 2.2,
+      vx: 0.35 + Math.random() * 0.9,
+      vy: (Math.random() - 0.5) * 0.28,
+      red: Math.random() > 0.35,
+      a: 0.25 + Math.random() * 0.55
+    });
+  }
+  for (let i = 0; i < 9; i++) {
+    streaks.push({
+      x: Math.random() * w,
+      y: 40 + Math.random() * Math.max(200, h - 80),
+      len: 70 + Math.random() * 140,
+      speed: 2.2 + Math.random() * 3.8,
+      a: 0.12 + Math.random() * 0.24
+    });
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+
+    // Racing crimson highway speed streaks
+    for (let i = 0; i < streaks.length; i++) {
+      const s = streaks[i];
+      s.x += s.speed;
+      if (s.x - s.len > w) {
+        s.x = -s.len;
+        s.y = 30 + Math.random() * Math.max(180, h - 60);
+      }
+      const grad = ctx.createLinearGradient(s.x - s.len, s.y, s.x, s.y);
+      grad.addColorStop(0, 'rgba(239, 68, 68, 0)');
+      grad.addColorStop(0.75, `rgba(239, 68, 68, ${s.a})`);
+      grad.addColorStop(1, `rgba(255, 255, 255, ${s.a * 1.15})`);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(s.x - s.len, s.y);
+      ctx.lineTo(s.x, s.y);
+      ctx.stroke();
+    }
+
+    // Floating metallic & crimson spark embers
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x > w + 10) p.x = -10;
+      if (p.y < -10) p.y = h + 10;
+      if (p.y > h + 10) p.y = -10;
+      ctx.fillStyle = p.red ? `rgba(239, 68, 68, ${p.a})` : `rgba(226, 232, 240, ${p.a * 0.65})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 
 function initMotionEffects() {
   const reveals = document.querySelectorAll('.motion-reveal');
@@ -3584,20 +3716,33 @@ function initMotionEffects() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
     reveals.forEach(el => io.observe(el));
   } else {
     reveals.forEach(el => el.classList.add('is-visible'));
   }
 
-  // Interactive crimson radial cursor spotlight on bento & partner cards
+  // Interactive crimson spotlight + subtle 3D perspective tilt on bento cards
   document.querySelectorAll('.motion-bento-card').forEach(card => {
+    const isTilt = card.classList.contains('motion-tilt-card');
     card.addEventListener('pointermove', e => {
       const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      if (isTilt && window.innerWidth >= 1024) {
+        const rx = ((y / rect.height) - 0.5) * -5.5;
+        const ry = ((x / rect.width) - 0.5) * 5.5;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      }
     });
+    if (isTilt) {
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    }
   });
 
   // Sticky header scroll elevation
@@ -3607,6 +3752,17 @@ function initMotionEffects() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+
+  // Auto-cycle the 4-part Hero Stage every 4.5 seconds
+  HERO_STAGE_DECK.forEach(item => {
+    const pre = new Image();
+    pre.src = item.url;
+  });
+  if (document.getElementById('heroStageImg')) {
+    setInterval(() => setHeroStageCard(heroStageIdx + 1), 4500);
+  }
+
+  initHeroSpeedCanvas();
 }
 
 document.addEventListener('DOMContentLoaded', initMotionEffects);
