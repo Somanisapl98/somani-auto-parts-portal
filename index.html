@@ -57,7 +57,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261214-8kaesthetic-v5" />
+  <link rel="stylesheet" href="styles.css?v=20261214-8kmobile-v7" />
 </head>
 <body class="motion-black-portal bg-[#040406] text-slate-100 min-h-screen font-sans antialiased selection:bg-red-600 selection:text-white">
 
@@ -78,9 +78,9 @@
   <!-- ====================================================================== -->
   <!-- TOP UNO MINDA-STYLE SLEEK NAVIGATION BAR (MOBILE-COMPACT)              -->
   <!-- ====================================================================== -->
-  <header id="mainSiteHeader" class="motion-header sticky top-0 z-30">
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-[58px] sm:h-[70px] flex items-center justify-between gap-2">
-    <a href="#top" onclick="openCorporateHome();return false;" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 group">
+  <header id="mainSiteHeader" class="motion-header sticky top-0 z-30 w-full">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-[56px] sm:h-[70px] flex items-center justify-between gap-2 overflow-hidden">
+    <a href="#top" onclick="openCorporateHome();return false;" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-none group">
       <div class="sa-logo-pod bg-white border border-white/25 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg shadow-[0_0_22px_-6px_rgba(225,29,72,0.68)] shrink-0 flex items-center justify-center transition group-hover:scale-105">
         <svg class="h-6 sm:h-9 w-auto" viewBox="0 0 260 205" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Somani Auto Pvt. Ltd. Logo">
           <ellipse cx="130" cy="76" rx="64" ry="70" stroke="#1B569E" stroke-width="7.5" fill="#FFFFFF"/>
@@ -92,13 +92,14 @@
           <rect x="6" y="191" width="248" height="6.5" fill="#E11D48"/>
         </svg>
       </div>
-      <div class="min-w-0 leading-none">
-        <span class="text-xs sm:text-sm font-extrabold text-white tracking-tight uppercase block whitespace-nowrap">
+      <div class="min-w-0 leading-tight">
+        <span class="text-[12px] sm:text-sm font-extrabold text-white tracking-tight uppercase block truncate">
           <span class="sm:hidden">SOMANI AUTO</span>
           <span class="hidden sm:inline">Somani Auto Pvt. Ltd.</span>
         </span>
-        <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] text-rose-400 uppercase mt-0.5 block whitespace-nowrap">
-          Trucks &amp; 4-Wheelers &bull; 27+ Yrs
+        <span class="text-[8.5px] sm:text-[10px] font-bold tracking-[0.09em] sm:tracking-[0.14em] text-rose-400 uppercase block truncate">
+          <span class="sm:hidden">Trucks &amp; 4W &bull; 27+ Yrs</span>
+          <span class="hidden sm:inline">Trucks &amp; 4-Wheelers &bull; 27+ Yrs</span>
         </span>
       </div>
     </a>
@@ -112,21 +113,17 @@
     </nav>
 
     <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-      <button type="button" onclick="openShopPortal()" class="hidden lg:inline-flex motion-red-btn items-center gap-1.5 px-4 py-2 rounded-full text-white text-[11px] font-extrabold uppercase tracking-[0.12em] cursor-pointer">
+      <button type="button" onclick="openShopPortal()" class="hidden md:inline-flex motion-red-btn items-center gap-1.5 px-3.5 lg:px-4 py-2 rounded-full text-white text-[11px] font-extrabold uppercase tracking-[0.1em] cursor-pointer whitespace-nowrap">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13"/></svg>
         <span>Shop Portal</span>
       </button>
 
-      <button id="dealerBtn" onclick="openDealerAuth('login')" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/25 bg-white/5 hover:border-rose-500 hover:bg-rose-600/20 text-white transition cursor-pointer shrink-0 whitespace-nowrap">
+      <button id="dealerBtn" onclick="openDealerAuth('login')" class="text-[10.5px] sm:text-xs font-extrabold uppercase tracking-wide px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/25 bg-white/[0.06] hover:border-rose-500 hover:bg-rose-600/20 text-white transition cursor-pointer shrink-0 whitespace-nowrap">
         <span class="sm:hidden" id="dealerBtnMobile">Sign In</span>
         <span class="hidden sm:inline" id="dealerBtnDesktop">Sign In</span>
       </button>
 
-      <button type="button" onclick="openShopPortal()" aria-label="Shop Now" class="lg:hidden motion-red-btn text-white text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1.5 rounded-full shrink-0 whitespace-nowrap cursor-pointer">
-        Shop
-      </button>
-
-      <button type="button" onclick="toggleCorporateMenu()" aria-label="Open Navigation Menu" class="p-1.5 sm:p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-rose-600/25 hover:border-rose-500/50 text-white transition cursor-pointer shrink-0">
+      <button type="button" onclick="toggleCorporateMenu()" aria-label="Open Navigation Menu" class="p-1.5 sm:p-2 rounded-lg border border-white/15 bg-white/[0.06] hover:bg-rose-600/25 hover:border-rose-500/50 text-white transition cursor-pointer shrink-0">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -134,7 +131,7 @@
     </div>
   </div>
 
-  <div id="corporateMenuDrawer" class="hidden fixed left-0 right-0 top-[58px] sm:top-[70px] z-40 border-b border-white/12 bg-[#07080f]/96 backdrop-blur-2xl shadow-2xl">
+  <div id="corporateMenuDrawer" class="hidden fixed left-0 right-0 top-[56px] sm:top-[70px] z-40 border-b border-white/12 bg-[#07080f]/96 backdrop-blur-2xl shadow-2xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
       <div class="space-y-2">
         <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-rose-400">Navigation</p>
@@ -183,7 +180,10 @@
 <!-- ====================================================================== -->
 <!-- SECTION 1: FULL-BLEED 8K TATA TRUCK & EXPLODED PARTS BACKGROUND HERO   -->
 <!-- ====================================================================== -->
-<section id="top" class="sa-parts-watermark relative w-full min-h-[86vh] lg:min-h-[90vh] overflow-hidden bg-[#05060a] flex flex-col justify-between border-b border-white/10">
+<!-- ====================================================================== -->
+<!-- SECTION 1: FULL-BLEED 8K TATA TRUCK & EXPLODED PARTS BACKGROUND HERO   -->
+<!-- ====================================================================== -->
+<section id="top" class="relative w-full min-h-[86vh] lg:min-h-[90vh] overflow-hidden bg-[#05060a] flex flex-col justify-between border-b border-white/10">
   <!-- FULL-BLEED SEAMLESS TATA TRUCK + EXPLODED PARTS 8K BACKGROUND (NO BOX!) -->
   <div id="heroTruckParallaxBg" class="hero-8k-truck-bg"></div>
 
@@ -191,9 +191,9 @@
   <div id="heroBgLayerA" class="hidden"></div>
   <div id="heroBgLayerB" class="hidden"></div>
 
-  <!-- Subtle Left/Bottom Contrast Gradients so Center Truck Shines at Full Clarity -->
-  <div class="absolute inset-0 bg-gradient-to-r from-[#05060a]/92 via-[#05060a]/30 to-[#05060a]/55 z-[1] pointer-events-none"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-transparent to-[#05060a]/60 z-[1] pointer-events-none"></div>
+  <!-- Responsive Mobile/Desktop Contrast Scrim (Keeps Truck Visible & Text 100% Sharp) -->
+  <div class="hero-mobile-scrim absolute inset-0 z-[1] pointer-events-none"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-transparent to-[#05060a]/45 z-[1] pointer-events-none"></div>
   <div class="absolute inset-0 motion-carbon-grid opacity-40 pointer-events-none z-[1]"></div>
 
   <!-- Live 60fps Crimson & Molten-Copper Speed-Streaks + Embers Canvas -->
@@ -206,22 +206,22 @@
   </svg>
 
   <!-- Main Open-Center Hero Grid (Left Copy • Transparent Center Showing Truck • Right Frosted Glass Card) -->
-  <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-10 sm:pt-14 sm:pb-12 flex-1 flex items-center">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center w-full">
+  <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 pb-8 sm:pt-12 sm:pb-12 flex-1 flex items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center w-full">
 
-      <!-- LEFT COLUMN (5 cols): Crisp Proportioned Headline, Glowing Search Bar & CTAs -->
-      <div class="lg:col-span-5 space-y-4 sm:space-y-5 z-20">
-        <div class="motion-hero-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-rose-500/50 bg-[#0d070c]/88 backdrop-blur-md shadow-[0_0_24px_-8px_rgba(225,29,72,0.7)] max-w-full">
+      <!-- LEFT COLUMN (5 cols): Mobile-Perfected Proportions, Non-Truncating Pill & Single-Row Quick Chips -->
+      <div class="lg:col-span-5 space-y-3.5 sm:space-y-5 z-20">
+        <div class="motion-hero-in inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-rose-500/50 bg-[#0d070c]/90 backdrop-blur-md shadow-[0_0_24px_-8px_rgba(225,29,72,0.7)] max-w-full">
           <span class="relative flex h-2 w-2 shrink-0">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-80"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
           </span>
-          <p id="heroKicker" class="text-[9px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] text-rose-200 truncate">
-            Precision 4-Wheeler &amp; Commercial Engines &bull; Raipur HQ &amp; 10 Branches
+          <p id="heroKicker" class="text-[9.5px] sm:text-[11px] font-extrabold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-rose-200 leading-snug">
+            27+ Yrs &bull; Trucks &amp; 4-Wheelers &bull; 10 Hubs
           </p>
         </div>
 
-        <h1 class="motion-hero-in motion-delay-1 text-[32px] sm:text-[44px] xl:text-[50px] font-extrabold text-white tracking-tight leading-[1.06] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+        <h1 class="motion-hero-in motion-delay-1 text-[29px] sm:text-[44px] xl:text-[50px] font-extrabold text-white tracking-tight leading-[1.06] drop-shadow-[0_4px_24px_rgba(0,0,0,0.88)]">
           INTELLIGENT SPARES
           <span class="block mt-1">
             FOR <span class="motion-red-text">HEAVY TRUCKS</span>
@@ -229,44 +229,46 @@
           <span class="motion-red-text block">&amp; 4-WHEELERS</span>
         </h1>
 
-        <p class="motion-hero-in motion-delay-2 text-sm sm:text-[15px] text-slate-100/95 max-w-md leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-          Instant access to genuine commercial truck parts, 4-wheeler assemblies, heavy-duty lubricants, and legacy illiquid stock &mdash; backed by <strong class="text-white">Raipur HQ &amp; 10 regional branches</strong> across CG &amp; MP.
+        <p class="motion-hero-in motion-delay-2 text-[13px] sm:text-[15px] text-slate-100/95 max-w-md leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.92)]">
+          Genuine commercial truck parts, 4-wheeler assemblies, heavy-duty oils, and legacy illiquid stock &mdash; backed by <strong class="text-white">Raipur HQ &amp; 10 branches</strong> across CG &amp; MP.
         </p>
 
         <!-- Glowing Crimson-Copper Pill Search Bar -->
         <form onsubmit="heroQuickSearchSubmit(event)" class="motion-hero-in motion-delay-2 max-w-md">
           <div class="motion-cmd-shell">
-            <div class="motion-cmd-inner flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2">
+            <div class="motion-cmd-inner flex items-center gap-2 pl-3.5 pr-1.5 sm:px-4 py-1.5">
               <svg class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
               </svg>
               <input
                 id="heroQuickSearchInput"
                 type="text"
-                placeholder="Search Part No, Truck/4W Part, or OEM Brand..."
-                class="motion-bare-input w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none py-1.5"
+                placeholder="Search Part No, Brand, or Part..."
+                class="motion-bare-input w-full min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none py-1.5"
               />
               <button type="submit" class="motion-red-btn px-3.5 sm:px-5 py-2 rounded-full text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shrink-0 cursor-pointer">
-                Find Part
+                Find
               </button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[10px] sm:text-[11px]">
-            <span class="uppercase tracking-widest font-bold text-slate-300 mr-1">Popular:</span>
-            <button type="button" onclick="openShopPortalWithBrand('TATA')" class="px-2.5 py-1 rounded-full bg-[#0c0e17]/80 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-medium backdrop-blur-md transition cursor-pointer">Tata Genuine</button>
-            <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="px-2.5 py-1 rounded-full bg-[#0c0e17]/80 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-medium backdrop-blur-md transition cursor-pointer">Cummins</button>
-            <button type="button" onclick="openShopPortalWithBrand('SKF')" class="px-2.5 py-1 rounded-full bg-[#0c0e17]/80 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-medium backdrop-blur-md transition cursor-pointer">SKF Bearings</button>
-            <button type="button" onclick="openShopPortalWithPG('PG6')" class="px-2.5 py-1 rounded-full bg-[#0c0e17]/80 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-medium backdrop-blur-md transition cursor-pointer">Oils &amp; Lubes</button>
+          <!-- Sleek Single-Row Swipeable Chips on Mobile (Zero Messy Wrapping!) -->
+          <div class="flex items-center gap-1.5 mt-2.5 text-[10.5px] sm:text-[11px] overflow-x-auto no-scrollbar pb-0.5">
+            <span class="uppercase tracking-widest font-bold text-slate-400 shrink-0 mr-0.5">Quick:</span>
+            <button type="button" onclick="openShopPortalWithBrand('TATA')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Tata</button>
+            <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Cummins</button>
+            <button type="button" onclick="openShopPortalWithBrand('SKF')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">SKF</button>
+            <button type="button" onclick="openShopPortalWithPG('PG6')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Oils &amp; Lubes</button>
+            <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Holset</button>
           </div>
         </form>
 
-        <!-- Primary Action Buttons -->
-        <div class="motion-hero-in motion-delay-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
-          <button type="button" onclick="openShopPortal()" class="motion-red-btn inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-white text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] cursor-pointer">
+        <!-- Side-by-Side Compact Buttons on Mobile & Desktop -->
+        <div class="motion-hero-in motion-delay-3 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <button type="button" onclick="openShopPortal()" class="motion-red-btn inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-white text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] cursor-pointer">
             <span>Open Full Catalogue</span>
             <span>&rarr;</span>
           </button>
-          <button type="button" onclick="openDealerAuth('login')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/25 bg-[#0a0c14]/75 hover:bg-white/12 hover:border-amber-400/70 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.1em] backdrop-blur-md transition cursor-pointer">
+          <button type="button" onclick="openDealerAuth('login')" class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-white/25 bg-[#0a0c14]/80 hover:bg-white/12 hover:border-amber-400/70 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.1em] backdrop-blur-md transition cursor-pointer">
             <span>Dealer Net Pricing</span>
           </button>
         </div>
@@ -278,13 +280,8 @@
         </div>
       </div>
 
-      <!-- CENTER OPEN WINDOW (3 cols on desktop): Pure transparent stage letting the full-bleed TATA Truck + Exploded Parts shine! -->
-      <div class="hidden lg:flex lg:col-span-3 min-h-[380px] items-end justify-center pb-2 pointer-events-none">
-        <div class="px-3.5 py-1.5 rounded-full bg-[#07080d]/70 border border-white/15 backdrop-blur-md text-[10px] font-mono uppercase tracking-[0.18em] text-slate-200 flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span>OEM Exploded Fleet Architecture</span>
-        </div>
-      </div>
+      <!-- CENTER OPEN WINDOW (3 cols on desktop): 100% unobstructed view of the full-bleed 8K TATA Truck & Exploded Parts background -->
+      <div class="hidden lg:block lg:col-span-3 min-h-[420px] pointer-events-none"></div>
 
       <!-- RIGHT COLUMN (4 cols): Spacious Frosted Smoked-Titanium Telemetry Card -->
       <div class="lg:col-span-4 motion-hero-in motion-delay-3 z-20">
@@ -426,7 +423,7 @@
 <!-- ====================================================================== -->
 <!-- SECTION 2: 3D-TILT BENTO GRID — 5 DISTINCT 8K AUTOMOTIVE PHOTOS        -->
 <!-- ====================================================================== -->
-<section id="verticalsSection" class="sa-parts-watermark relative bg-[#05060a] py-12 sm:py-20 border-b border-white/10 overflow-hidden">
+<section id="verticalsSection" class="relative bg-[#05060a] py-12 sm:py-20 border-b border-white/10 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
     <div class="motion-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
@@ -529,7 +526,7 @@
 <!-- ====================================================================== -->
 <!-- SECTION 3: 8K AUTOMOTIVE & PARTS CONTINUOUS MOTION SHOWREEL            -->
 <!-- ====================================================================== -->
-<section class="sa-parts-watermark bg-[#080a11] py-10 sm:py-14 border-b border-white/10 overflow-hidden">
+<section class="bg-[#080a11] py-10 sm:py-14 border-b border-white/10 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-5 flex items-center justify-between">
     <div>
       <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-rose-400 block">8K Visual Parts Showreel</span>
@@ -610,7 +607,7 @@
 <!-- ====================================================================== -->
 <!-- SECTION 4: 3-STEP SMART PROCUREMENT WORKFLOW                           -->
 <!-- ====================================================================== -->
-<section id="workflowSection" class="sa-parts-watermark relative bg-[#05060a] py-12 sm:py-20 border-b border-white/10">
+<section id="workflowSection" class="relative bg-[#05060a] py-12 sm:py-20 border-b border-white/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
     <div class="motion-reveal text-center max-w-2xl mx-auto space-y-2">
       <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-rose-400">Zero-Friction Ordering</span>
@@ -659,7 +656,7 @@
 <!-- ====================================================================== -->
 <!-- SECTION 5: CORPORATE LEGACY SHOWCASE (#aboutCorporate)                 -->
 <!-- ====================================================================== -->
-<section id="aboutCorporate" class="sa-parts-watermark relative bg-[#080a11] py-12 sm:py-20 border-b border-white/10">
+<section id="aboutCorporate" class="relative bg-[#080a11] py-12 sm:py-20 border-b border-white/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-5 motion-reveal relative">
@@ -707,7 +704,7 @@
 <!-- ====================================================================== -->
 <!-- SECTION 6: AUTHORIZED VENDOR & OEM PARTNERS WALL (#vendorPartners)     -->
 <!-- ====================================================================== -->
-<section id="vendorPartners" class="sa-parts-watermark relative bg-[#05060a] py-12 sm:py-20 border-b border-white/10">
+<section id="vendorPartners" class="relative bg-[#05060a] py-12 sm:py-20 border-b border-white/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
     <div class="motion-reveal text-center max-w-3xl mx-auto space-y-2.5">
       <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-rose-400">Assurance of Genuine OEM Standards</span>
@@ -826,7 +823,7 @@
   </div>
 </section>
 
-<section id="branchNetwork" class="sa-parts-watermark bg-[#080a11] pt-14 sm:pt-20 pb-8 border-b border-white/10">
+<section id="branchNetwork" class="bg-[#080a11] pt-14 sm:pt-20 pb-8 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-10 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-2">
@@ -987,7 +984,7 @@
     <!-- ==================================================================== -->
     <!-- DEDICATED SHOP NOW PORTAL VIEW (#shopPortalView)                      -->
     <!-- ==================================================================== -->
-    <div id="shopPortalView" class="sa-parts-watermark hidden">
+    <div id="shopPortalView" class="hidden">
       <div class="bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -1973,7 +1970,7 @@
     <div id="zoomThumbsBar" class="hidden px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar shrink-0"></div>
   </div>
 
-  <script src="app.js?v=20261214-8kaesthetic-v5"></script>
+  <script src="app.js?v=20261214-8kmobile-v7"></script>
 <!-- Mobile Quick-Action Bottom Navigation Dock (Thumb-Friendly UX) -->
 <nav id="mobileBottomDock" aria-label="Mobile Quick Navigation" class="mobile-bottom-dock lg:hidden fixed bottom-0 left-0 right-0 z-30">
   <div class="grid grid-cols-4 h-[60px] max-w-md mx-auto">

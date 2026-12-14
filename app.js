@@ -3,19 +3,19 @@ const API_BASE = 'https://func-sapl-parts-api-dev-h6fsevdbe3gfg7cx.centralindia-
 const HERO_4K_SLIDES = [
   {
     url: 'assets/images/hero-tata-bg-8k.webp',
-    kicker: 'Precision 4-Wheeler & Commercial Engines • Raipur HQ & 10 Branches'
+    kicker: '27+ Yrs • Trucks & 4-Wheelers • 10 Hubs'
   },
   {
     url: 'assets/images/hero-tata-bg-8k.webp',
-    kicker: 'Tata • Cummins • Holset • JOST • RSB • SKF • DRiV • Uno Minda'
+    kicker: 'Tata • Cummins • Holset • JOST • RSB • SKF'
   },
   {
     url: 'assets/images/hero-tata-bg-8k.webp',
-    kicker: 'Heavy Commercial Trucks & 4-Wheeler OEM Spares • 27+ Years'
+    kicker: 'Heavy Truck & 4-Wheeler OEM Spares'
   },
   {
     url: 'assets/images/hero-tata-bg-8k.webp',
-    kicker: 'Genuine Engine Spares, Heavy-Duty Oils & Legacy Illiquid Stock'
+    kicker: 'Genuine Parts, Oils & Illiquid Stock'
   }
 ];
 

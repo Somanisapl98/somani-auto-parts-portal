@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SOMANI AUTO PVT. LTD. — 8K OBSIDIAN TITANIUM • CRIMSON • COPPER PORTAL (v5)
+   SOMANI AUTO PVT. LTD. — 8K OBSIDIAN TITANIUM • CRIMSON • COPPER PORTAL (v7)
    - Full-Bleed Seamless TATA Truck & Exploded Parts Hero Background (Zero Box!)
    - Bespoke Aesthetic Palette: Obsidian #05060A, Titanium Glass, Rose-Crimson #E11D48, Molten Copper #F97316
-   - Subtle Auto-Parts Watermark Across All Sections + Mobile Bottom Dock
+   - Zero Watermarks • Ultra-Clean Full-Bleed Background + Mobile Bottom Dock
    ========================================================================== */
 
 :root {
@@ -40,40 +40,6 @@ body {
 }
 
 /* ==========================================================================
-   SUBTLE PRECISION AUTO-PARTS WATERMARK LAYER (ALL SECTIONS)
-   Strictly behind content (z-index: 0) so text is 100% crisp & readable
-   ========================================================================== */
-.sa-parts-watermark {
-  position: relative;
-  isolation: isolate;
-}
-
-.sa-parts-watermark::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-repeat: repeat;
-  background-size: 320px 320px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.3'%3E%3Cg transform='translate(58,58)'%3E%3Ccircle r='26'/%3E%3Ccircle r='14'/%3E%3Ccircle r='6'/%3E%3Cpath d='M0-32v8M0 24v8M-32 0h8M24 0h8M-23-23l6 6M17 17l6 6M23-23l-6 6M-17 17l-6 6'/%3E%3C/g%3E%3Cg transform='translate(245,70)'%3E%3Ccircle r='24'/%3E%3Ccircle r='15'/%3E%3Ccircle cx='0' cy='-19.5' r='2.5'/%3E%3Ccircle cx='14' cy='-14' r='2.5'/%3E%3Ccircle cx='19.5' cy='0' r='2.5'/%3E%3Ccircle cx='14' cy='14' r='2.5'/%3E%3Ccircle cx='0' cy='19.5' r='2.5'/%3E%3Ccircle cx='-14' cy='14' r='2.5'/%3E%3Ccircle cx='-19.5' cy='0' r='2.5'/%3E%3Ccircle cx='-14' cy='-14' r='2.5'/%3E%3C/g%3E%3Cg transform='translate(75,245)'%3E%3Ccircle r='22'/%3E%3Ccircle r='9'/%3E%3Cpath d='M-15-8l30 16M-15 8l30-16M0-22v44' stroke-dasharray='3 3'/%3E%3C/g%3E%3Cg transform='translate(250,248)'%3E%3Crect x='-22' y='-14' width='44' height='28' rx='5'/%3E%3Cline x1='-10' y1='-14' x2='-10' y2='14'/%3E%3Cline x1='0' y1='-14' x2='0' y2='14'/%3E%3Cline x1='10' y1='-14' x2='10' y2='14'/%3E%3C/g%3E%3C/g%3E%3Cg transform='rotate(-26 160 160)' fill='%23ffffff' font-family='Inter,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='160' y='152' font-size='13' font-weight='800' letter-spacing='2.4'%3ESOMANI AUTO PVT. LTD.%3C/text%3E%3Ctext x='160' y='169' font-size='8.5' font-weight='700' letter-spacing='2' fill='%23fb7185'%3EGENUINE OEM PARTS %E2%80%A2 TRUCKS &amp; 4W%3C/text%3E%3C/g%3E%3C/svg%3E");
-}
-
-.sa-parts-watermark > * {
-  position: relative;
-  z-index: 1;
-}
-
-#top.sa-parts-watermark::before {
-  opacity: 0.035;
-  z-index: 2;
-}
-#shopPortalView.sa-parts-watermark::before {
-  opacity: 0.032;
-}
-
-/* ==========================================================================
    FULL-BLEED 8K TATA TRUCK + EXPLODED PARTS HERO BACKGROUND + PARALLAX
    ========================================================================== */
 @keyframes heroBreath8K {
@@ -87,7 +53,8 @@ body {
   z-index: 0;
   background-image: url('assets/images/hero-tata-bg-8k.webp');
   background-size: cover;
-  background-position: 54% center;
+  background-position: 53% 44%;
+  filter: contrast(1.06) saturate(1.08);
   background-repeat: no-repeat;
   will-change: transform;
   animation: heroBreath8K 16s ease-in-out infinite;
@@ -96,8 +63,33 @@ body {
 
 @media (max-width: 1023px) {
   .hero-8k-truck-bg {
-    background-position: 56% 18%;
-    opacity: 0.72;
+    inset: 0;
+    background-position: 54% 22%;
+    background-size: cover;
+    opacity: 0.62;
+    animation: none;
+    transform: scale(1.02);
+  }
+}
+
+/* Mobile-first ultra-clean hero vignette so truck shows softly without hurting text contrast */
+.hero-mobile-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 6, 10, 0.72) 0%,
+    rgba(5, 6, 10, 0.42) 32%,
+    rgba(5, 6, 10, 0.82) 72%,
+    #05060a 100%
+  );
+}
+@media (min-width: 1024px) {
+  .hero-mobile-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 6, 10, 0.90) 0%,
+      rgba(5, 6, 10, 0.14) 48%,
+      rgba(5, 6, 10, 0.44) 100%
+    );
   }
 }
 
