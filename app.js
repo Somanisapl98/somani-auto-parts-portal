@@ -3,15 +3,19 @@ const API_BASE = 'https://func-sapl-parts-api-dev-h6fsevdbe3gfg7cx.centralindia-
 const HERO_4K_SLIDES = [
   {
     url: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1440&q=75&fm=webp',
-    kicker: '27 Years of Excellence • Commercial Vehicles Only'
+    kicker: '27+ Years of Excellence • Heavy Trucks & 4-Wheeler OEM Spares'
   },
   {
     url: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1440&q=75&fm=webp',
     kicker: 'Tata • Cummins • Holset • JOST • RSB • SKF • DRiV • Uno Minda'
   },
   {
-    url: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1440&q=75&fm=webp',
-    kicker: 'Raipur HQ & 10 Branches • Parts, Oils & Illiquid Stock'
+    url: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1440&q=75&fm=webp',
+    kicker: 'Precision 4-Wheeler & Commercial Engines • Raipur HQ & 10 Branches'
+  },
+  {
+    url: 'assets/images/hero-parts.jpg',
+    kicker: 'Genuine Spare Parts, Heavy-Duty Oils & Legacy Illiquid Stock'
   }
 ];
 
@@ -130,7 +134,7 @@ function setHeroSlide(idx) {
       (_, i) => `
       <button type="button" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"
         class="h-1.5 rounded-full transition-all cursor-pointer ${
-          i === currentHeroIdx ? 'w-7 bg-brand-orange' : 'w-2 bg-slate-400/60 hover:bg-slate-700'
+          i === currentHeroIdx ? 'w-8 bg-red-600 shadow-[0_0_12px_rgba(239,68,68,0.85)]' : 'w-2.5 bg-white/30 hover:bg-white/60'
         }">
       </button>`
     ).join('');
@@ -3552,3 +3556,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.toggleCorporateMenu = toggleCorporateMenu;
 window.handleStaffSecretTap = handleStaffSecretTap;
+
+// ---------------------------------------------------------------------------
+// MOTION.AI BLACK & RED ENGINE (Scroll Reveals, Spotlight, Hero Quick-Search)
+// ---------------------------------------------------------------------------
+function heroQuickSearchSubmit(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const inp = document.getElementById('heroQuickSearchInput');
+  const q = inp ? inp.value.trim() : '';
+  if (q) {
+    openShopPortalWithBrand(q);
+  } else {
+    openShopPortal();
+  }
+}
+window.heroQuickSearchSubmit = heroQuickSearchSubmit;
+
+function initMotionEffects() {
+  const reveals = document.querySelectorAll('.motion-reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // Interactive crimson radial cursor spotlight on bento & partner cards
+  document.querySelectorAll('.motion-bento-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // Sticky header scroll elevation
+  const hdr = document.getElementById('mainSiteHeader');
+  if (hdr) {
+    const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 18);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initMotionEffects);

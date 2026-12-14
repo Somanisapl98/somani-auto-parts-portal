@@ -41,12 +41,12 @@
         extend: {
           colors: {
             brand: {
-              blue: '#1B569E',
-              blueDark: '#14427A',
-              orange: '#F97316',
-              orangeDark: '#EA580C',
-              surface: '#FFFFFF',
-              bg: '#F8FAFC'
+              blue: '#DC2626',
+              blueDark: '#B91C1C',
+              orange: '#EF4444',
+              orangeDark: '#DC2626',
+              surface: '#101218',
+              bg: '#040406'
             }
           },
           fontFamily: {
@@ -57,9 +57,9 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261127-ocrcutthumb1" />
+  <link rel="stylesheet" href="styles.css?v=20261214-motionai2" />
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-brand-blue selection:text-white">
+<body class="motion-black-portal bg-[#040406] text-slate-100 min-h-screen font-sans antialiased selection:bg-red-600 selection:text-white">
 
   <!-- Hidden Camera, Multi-Angle & Excel Inputs (Strictly Admin Backend Only) -->
   <input type="file" id="adminCamInput" accept="image/*" capture="environment" hidden />
@@ -78,101 +78,95 @@
   <!-- ====================================================================== -->
   <!-- TOP UNO MINDA-STYLE SLEEK NAVIGATION BAR (MOBILE-COMPACT)              -->
   <!-- ====================================================================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 h-[56px] sm:h-[66px] flex items-center justify-between gap-1.5 sm:gap-3">
-      <!-- Brand Logo -->
-      <a href="#top" onclick="openCorporateHome();return false;" class="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
-        <div class="bg-white border border-slate-200 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md shadow-2xs shrink-0 flex items-center justify-center">
-          <svg class="h-6 sm:h-9 w-auto" viewBox="0 0 260 205" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Somani Auto Pvt. Ltd. Logo">
-            <ellipse cx="130" cy="76" rx="64" ry="70" stroke="#1B569E" stroke-width="7.5" fill="#FFFFFF"/>
-            <path d="M142 33 C114 23, 94 38, 102 68 C109 94, 121 114, 103 118 C92 120, 84 114, 79 109 C88 126, 114 132, 127 118 C139 104, 127 80, 120 57 C115 41, 126 33, 142 33 Z" fill="#1B569E"/>
-            <path d="M118 44 C144 34, 163 48, 154 75 C146 97, 136 105, 152 106 C163 106, 173 100, 181 94 C169 112, 143 120, 130 107 C118 95, 131 73, 137 56 C141 45, 130 42, 118 44 Z" fill="#1B569E"/>
-            <rect x="6" y="141" width="88" height="6.5" fill="#1B569E"/>
-            <rect x="166" y="141" width="88" height="6.5" fill="#1B569E"/>
-            <text x="130" y="182" text-anchor="middle" fill="#1B569E" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="37" letter-spacing="8">SOMANI</text>
-            <rect x="6" y="191" width="248" height="6.5" fill="#1B569E"/>
-          </svg>
-        </div>
+  <header id="mainSiteHeader" class="motion-header sticky top-0 z-30">
+  <div class="max-w-7xl mx-auto px-2.5 sm:px-6 h-[58px] sm:h-[68px] flex items-center justify-between gap-1.5 sm:gap-3">
+    <!-- Brand Logo -->
+    <a href="#top" onclick="openCorporateHome();return false;" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 group">
+      <div class="sa-logo-pod bg-white border border-white/20 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg shadow-[0_0_20px_-6px_rgba(220,38,38,0.55)] shrink-0 flex items-center justify-center transition group-hover:scale-105">
+        <svg class="h-6 sm:h-9 w-auto" viewBox="0 0 260 205" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Somani Auto Pvt. Ltd. Logo">
+          <ellipse cx="130" cy="76" rx="64" ry="70" stroke="#1B569E" stroke-width="7.5" fill="#FFFFFF"/>
+          <path d="M142 33 C114 23, 94 38, 102 68 C109 94, 121 114, 103 118 C92 120, 84 114, 79 109 C88 126, 114 132, 127 118 C139 104, 127 80, 120 57 C115 41, 128 33, 142 33 Z" fill="#1B569E"/>
+          <path d="M118 44 C144 34, 163 48, 154 75 C146 97, 136 105, 152 106 C163 106, 173 100, 181 94 C169 112, 143 120, 130 107 C118 95, 131 73, 137 56 C141 44, 129 41, 118 44 Z" fill="#DC2626"/>
+          <rect x="6" y="141" width="88" height="6.5" fill="#1B569E"/>
+          <rect x="166" y="141" width="88" height="6.5" fill="#1B569E"/>
+          <text x="130" y="182" text-anchor="middle" fill="#1B569E" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="37" letter-spacing="4">SOMANI</text>
+          <rect x="6" y="191" width="248" height="6.5" fill="#DC2626"/>
+        </svg>
+      </div>
 
-        <div class="min-w-0 leading-none">
-          <span class="text-[11px] sm:text-sm font-extrabold text-slate-900 tracking-tight uppercase block whitespace-nowrap">
-            <span class="sm:hidden">SOMANI AUTO</span>
-            <span class="hidden sm:inline">Somani Auto Pvt. Ltd.</span>
-          </span>
-          <span class="hidden sm:block text-[10px] font-semibold tracking-wider text-[#0B4F9F] uppercase mt-0.5">
-            27+ Years &bull; Commercial Fleets
-          </span>
-        </div>
-      </a>
+      <div class="min-w-0 leading-none">
+        <span class="text-[11px] sm:text-sm font-extrabold text-white tracking-tight uppercase block whitespace-nowrap">
+          <span class="sm:hidden">SOMANI AUTO</span>
+          <span class="hidden sm:inline">Somani Auto Pvt. Ltd.</span>
+        </span>
+        <span class="hidden sm:block text-[10px] font-bold tracking-[0.16em] text-red-500 uppercase mt-0.5">
+          Trucks &amp; 4-Wheelers &bull; 27+ Years
+        </span>
+      </div>
+    </a>
 
-      <!-- Center / Right Uno Minda-Style Uppercase Navigation -->
-      <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
-        <nav class="hidden lg:flex items-center gap-5 text-[12px] font-bold uppercase tracking-wider text-slate-800">
-          <a href="#aboutCorporate" onclick="openCorporateHome()" class="inline-flex items-center gap-1 hover:text-[#0072CE] transition">
-            <span>ABOUT US</span>
-            <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-          <a href="#verticalsSection" onclick="openCorporateHome()" class="inline-flex items-center gap-1 hover:text-[#0072CE] transition">
-            <span>PRODUCTS</span>
-            <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-          <a href="#vendorPartners" onclick="openCorporateHome()" class="hover:text-[#0072CE] transition">
-            OEM PARTNERS
-          </a>
-          <a href="#branchNetwork" onclick="openCorporateHome()" class="hover:text-[#0072CE] transition">
-            10 BRANCHES
-          </a>
-          <button type="button" onclick="openShopPortal()" class="inline-flex items-center gap-1.5 text-[#0072CE] hover:text-[#0B4F9F] font-extrabold uppercase tracking-wider transition cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            <span>SHOP NOW</span>
-          </button>
-        </nav>
+    <!-- Center Pill Navigation (Motion.ai Floating Nav Style) -->
+    <nav class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-300">
+      <a href="#verticalsSection" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">Trucks &amp; 4W</a>
+      <a href="#workflowSection" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">How It Works</a>
+      <a href="#vendorPartners" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">OEM Brands</a>
+      <a href="#aboutCorporate" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">Legacy</a>
+      <a href="#branchNetwork" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">10 Branches</a>
+    </nav>
 
-        <!-- Single-Line Compact Sign In Button -->
-        <button id="dealerBtn" onclick="openDealerAuth('login')" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-md border border-slate-300 bg-white hover:border-[#0072CE] hover:text-[#0072CE] text-slate-800 whitespace-nowrap transition cursor-pointer">
-          <span class="sm:hidden" id="dealerBtnMobile">Sign In</span>
-          <span class="hidden sm:inline" id="dealerBtnDesktop">Sign In</span>
-        </button>
+    <!-- Right Actions -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <button type="button" onclick="openShopPortal()" class="hidden lg:inline-flex motion-red-btn items-center gap-1.5 px-4 py-2 rounded-full text-white text-[11px] font-extrabold uppercase tracking-[0.12em] cursor-pointer">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13"/></svg>
+        <span>Shop Portal</span>
+      </button>
 
-        <!-- Single-Line Compact Mobile Shop Now Button -->
-        <button type="button" onclick="openShopPortal()" aria-label="Shop Now" class="lg:hidden bg-[#0072CE] hover:bg-[#0B4F9F] text-white text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1.5 rounded-md whitespace-nowrap shadow-2xs transition cursor-pointer">
-          Shop Now
-        </button>
+      <!-- Single-Line Compact Sign In Button -->
+      <button id="dealerBtn" onclick="openDealerAuth('login')" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/20 bg-white/5 hover:border-red-500 hover:bg-red-600/15 text-white transition cursor-pointer shrink-0 whitespace-nowrap">
+        <span class="sm:hidden" id="dealerBtnMobile">Sign In</span>
+        <span class="hidden sm:inline" id="dealerBtnDesktop">Sign In</span>
+      </button>
 
-        <!-- Compact Hamburger Menu Button -->
-        <button type="button" onclick="toggleCorporateMenu()" aria-label="Open Navigation Menu" class="p-1.5 sm:p-2 rounded-md hover:bg-slate-100 text-slate-800 transition cursor-pointer">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+      <!-- Single-Line Compact Mobile Shop Now Button -->
+      <button type="button" onclick="openShopPortal()" aria-label="Shop Now" class="lg:hidden motion-red-btn text-white text-[11px] font-extrabold uppercase tracking-wide px-2.5 py-1.5 rounded-full shrink-0 whitespace-nowrap cursor-pointer">
+        Shop Now
+      </button>
+
+      <!-- Compact Hamburger Menu Button -->
+      <button type="button" onclick="toggleCorporateMenu()" aria-label="Open Navigation Menu" class="p-1.5 sm:p-2 rounded-lg border border-white/10 bg-white/5 hover:bg-red-600/20 hover:border-red-500/40 text-white transition cursor-pointer shrink-0">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dark Glass Overlay Menu Drawer -->
+  <div id="corporateMenuDrawer" class="hidden fixed left-0 right-0 top-[58px] sm:top-[68px] z-40 border-b border-white/10 bg-[#07080c]/95 backdrop-blur-2xl shadow-2xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 grid grid-cols-2 sm:grid-cols-3 gap-4 text-[11px] sm:text-xs">
+      <div class="space-y-2">
+        <p class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.2em] text-red-500">Corporate</p>
+        <a href="#verticalsSection" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-200 hover:text-red-400">Trucks &amp; 4-Wheelers</a>
+        <a href="#workflowSection" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-200 hover:text-red-400">How Supply Works</a>
+        <a href="#vendorPartners" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-200 hover:text-red-400">OEM Partners</a>
+        <a href="#aboutCorporate" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-200 hover:text-red-400">About Somani Auto</a>
+        <a href="#branchNetwork" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-200 hover:text-red-400">10 Branches (CG &amp; MP)</a>
+      </div>
+      <div class="space-y-2">
+        <p class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.2em] text-red-500">Parts Portal</p>
+        <button type="button" onclick="toggleCorporateMenu();openShopPortal()" class="block py-0.5 font-bold text-red-400 hover:text-red-300 text-left cursor-pointer">Open Live Catalogue &rarr;</button>
+        <button type="button" onclick="toggleCorporateMenu();openShopPortalWithPG('PG1')" class="block py-0.5 font-semibold text-slate-300 hover:text-white text-left cursor-pointer">Engine &amp; Drivetrain (PG1)</button>
+        <button type="button" onclick="toggleCorporateMenu();openShopPortalWithPG('PG6')" class="block py-0.5 font-semibold text-slate-300 hover:text-white text-left cursor-pointer">Commercial Oils &amp; Lubes (PG6)</button>
+      </div>
+      <div class="col-span-2 sm:col-span-1 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10 flex items-center justify-between sm:block space-y-0 sm:space-y-2">
+        <p class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.2em] text-red-500">Staff &amp; Management</p>
+        <button type="button" onclick="toggleCorporateMenu();openAdminPortal()" class="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-white/10 hover:bg-red-600 border border-white/15 hover:border-red-500 text-white font-bold transition cursor-pointer">
+          <span>&#128274; Admin Access</span>
         </button>
       </div>
     </div>
-
-    <!-- Compact Overlay Menu Drawer (Closed by Default; Solid White Backdrop for High Contrast) -->
-    <div id="corporateMenuDrawer" class="hidden fixed left-0 right-0 top-[56px] sm:top-[66px] z-40 border-b border-slate-200 bg-white shadow-2xl">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 text-[11px] sm:text-xs">
-        <div class="space-y-1.5">
-          <p class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Corporate</p>
-          <a href="#aboutCorporate" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-800 hover:text-[#0072CE]">About (27+ Years)</a>
-          <a href="#verticalsSection" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-800 hover:text-[#0072CE]">Parts, Oils &amp; Stock</a>
-          <a href="#vendorPartners" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-800 hover:text-[#0072CE]">8 OEM Partners</a>
-          <a href="#branchNetwork" onclick="toggleCorporateMenu();openCorporateHome()" class="block py-0.5 font-bold text-slate-800 hover:text-[#0072CE]">10 Branches</a>
-        </div>
-        <div class="space-y-1.5">
-          <p class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Parts Portal</p>
-          <button type="button" onclick="toggleCorporateMenu();openShopPortal()" class="block py-0.5 font-bold text-[#0072CE] hover:underline text-left cursor-pointer">Open Shop Now &rarr;</button>
-          <button type="button" onclick="toggleCorporateMenu();openShopPortalWithPG('PG1')" class="block py-0.5 font-semibold text-slate-700 hover:text-[#0072CE] text-left cursor-pointer">CV Spare Parts</button>
-          <button type="button" onclick="toggleCorporateMenu();openShopPortalWithPG('PG6')" class="block py-0.5 font-semibold text-slate-700 hover:text-[#0072CE] text-left cursor-pointer">Oils &amp; Lubricants</button>
-        </div>
-        <div class="col-span-2 sm:col-span-1 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 flex items-center justify-between sm:block space-y-0 sm:space-y-1.5">
-          <p class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Staff &amp; Management</p>
-          <button type="button" onclick="toggleCorporateMenu();openAdminPortal()" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-100 hover:bg-orange-50 font-bold text-slate-800 hover:text-brand-orange transition cursor-pointer">
-            <span>&#128274; Admin Access</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
+  </div>
+</header>
 
   <!-- ====================================================================== -->
   <!-- VIEW 1: PUBLIC & DEALER E-COMMERCE STOREFRONT (PURE WHITE THEME)       -->
@@ -185,288 +179,571 @@
     <div id="corporateFrontPage">
 
       <!-- BAND 1: FULL-BLEED 8K COMMERCIAL HIGHWAY HERO (MOBILE-COMPACT) -->
-      <section id="top" class="relative w-full min-h-[300px] sm:min-h-[500px] lg:min-h-[560px] overflow-hidden bg-slate-950 flex items-center">
-        <div id="heroBgLayerA" class="bg-4k-layer absolute inset-0 opacity-100 scale-100"></div>
-        <div id="heroBgLayerB" class="bg-4k-layer absolute inset-0 opacity-0 scale-105"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-slate-950/45"></div>
+      <!-- ====================================================================== -->
+<!-- SECTION 1: MOTION.AI-STYLE INTERACTIVE HERO (TRUCKS & 4-WHEELERS)      -->
+<!-- ====================================================================== -->
+<section id="top" class="relative w-full min-h-[85vh] sm:min-h-[90vh] overflow-hidden bg-[#040406] flex items-center border-b border-white/10">
+  <!-- Dual Ken Burns Motion Background Layers (Controlled by app.js initHeroEngine) -->
+  <div id="heroBgLayerA" class="bg-4k-layer absolute inset-0 opacity-100 scale-100"></div>
+  <div id="heroBgLayerB" class="bg-4k-layer absolute inset-0 opacity-0 scale-105"></div>
 
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-3.5 sm:px-8 py-7 sm:py-14">
-          <div class="uno-hero-bracket max-w-2xl pl-3.5 sm:pl-8 py-4 sm:py-8 pr-2">
-            <p id="heroKicker" class="text-[9px] sm:text-xs font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-sky-400 mb-1.5">
-              27 Years of Excellence • Commercial Vehicles Only
-            </p>
-            <h2 class="text-2xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.15]">
-              Driving The New<br />Future of Commercial Fleets
-            </h2>
-            <p class="mt-2 sm:mt-3.5 text-[11px] sm:text-base text-slate-200 max-w-xl leading-relaxed font-normal">
-              Serving <strong class="text-white">Commercial Vehicle Parts, Oils &amp; Illiquid Stock</strong> for <strong class="text-white">27+ years</strong> across <strong class="text-white">10 branches</strong> in CG &amp; MP.
-            </p>
+  <!-- Obsidian Vignette + Precision Carbon Grid + Pulsing Crimson Orbs -->
+  <div class="absolute inset-0 bg-gradient-to-r from-[#040406] via-[#040406]/86 to-[#040406]/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#040406] via-transparent to-[#040406]/75"></div>
+  <div class="absolute inset-0 motion-carbon-grid opacity-75 pointer-events-none"></div>
+  <div class="motion-red-orb absolute -top-24 -right-12 w-[360px] h-[360px] sm:w-[560px] sm:h-[560px] rounded-full"></div>
+  <div class="motion-red-orb absolute -bottom-32 left-8 w-[280px] h-[280px] sm:w-[440px] sm:h-[440px] rounded-full" style="animation-delay: -3.4s;"></div>
 
-            <div class="mt-4 sm:mt-6 flex items-center gap-2.5 sm:gap-3.5">
-              <button type="button" onclick="openShopPortal()" class="btn-4d inline-flex items-center gap-2 sm:gap-3 bg-[#0072CE] hover:bg-[#0B4F9F] text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-3 rounded-xl cursor-pointer group">
-                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                  </svg>
-                </span>
-                <span class="text-left leading-tight">
-                  <span class="hidden sm:block text-[10px] uppercase tracking-wider text-sky-200 font-semibold">Parts &amp; Stock Portal</span>
-                  <span class="block text-xs sm:text-sm font-extrabold">Shop Now &rarr;</span>
-                </span>
+  <!-- Hero Content Container -->
+  <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-12 pb-16 sm:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left Kinetic Headline + Interactive Command Search Bar -->
+      <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+        <!-- Live Pulsing Badge -->
+        <div class="motion-hero-in inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-red-500/40 bg-red-600/10 backdrop-blur-md">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+          </span>
+          <p id="heroKicker" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-red-400">
+            27+ Years of Excellence &bull; Heavy Trucks &amp; 4-Wheeler OEM Spares
+          </p>
+        </div>
+
+        <h1 class="motion-hero-in motion-delay-1 text-4xl sm:text-6xl lg:text-[62px] font-extrabold text-white tracking-tight leading-[1.03]">
+          INTELLIGENT SPARES FOR
+          <span class="motion-red-text block mt-1">HEAVY TRUCKS &amp; 4-WHEELERS</span>
+        </h1>
+
+        <p class="motion-hero-in motion-delay-2 text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl leading-relaxed">
+          Instant access to genuine commercial truck parts, 4-wheeler assemblies, heavy-duty lubricants, and legacy illiquid stock &mdash; backed by <strong class="text-white">Raipur HQ &amp; 10 regional branches</strong> across CG &amp; MP.
+        </p>
+
+        <!-- Motion.ai-Inspired Glowing Interactive Part-Finder Command Bar -->
+        <form onsubmit="heroQuickSearchSubmit(event)" class="motion-hero-in motion-delay-2 max-w-xl">
+          <div class="motion-cmd-shell">
+            <div class="motion-cmd-inner flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-red-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+              </svg>
+              <input
+                id="heroQuickSearchInput"
+                type="text"
+                placeholder="Search Part No, Truck/4W Part, or OEM Brand (e.g. TATA, SKF, Gear)..."
+                class="motion-bare-input w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none py-1"
+              />
+              <button type="submit" class="motion-red-btn px-4 sm:px-5 py-2 rounded-xl text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shrink-0 cursor-pointer">
+                Find Part
               </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[10px] sm:text-[11px] text-slate-400">
+            <span class="uppercase tracking-widest font-bold text-slate-500 mr-1">Popular:</span>
+            <button type="button" onclick="openShopPortalWithBrand('TATA')" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/50 text-slate-200 transition cursor-pointer">Tata Genuine</button>
+            <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/50 text-slate-200 transition cursor-pointer">Cummins</button>
+            <button type="button" onclick="openShopPortalWithBrand('SKF')" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/50 text-slate-200 transition cursor-pointer">SKF Bearings</button>
+            <button type="button" onclick="openShopPortalWithPG('PG6')" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/50 text-slate-200 transition cursor-pointer">Oils &amp; Lubes</button>
+          </div>
+        </form>
 
-              <a href="#aboutCorporate" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 sm:py-3.5 rounded-xl transition">
-                <span>About Us</span>
+        <!-- Secondary Action Row -->
+        <div class="motion-hero-in motion-delay-3 flex flex-wrap items-center gap-3 pt-1">
+          <button type="button" onclick="openShopPortal()" class="motion-red-btn inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-white text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] cursor-pointer">
+            <span>Open Full Catalogue</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+
+          <button type="button" onclick="openDealerAuth('login')" class="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 hover:border-red-500/60 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.1em] backdrop-blur-md transition cursor-pointer">
+            <span>Dealer Net Pricing</span>
+          </button>
+        </div>
+
+        <!-- Slide Indicator Dots + Vehicle Tags -->
+        <div class="motion-hero-in motion-delay-4 flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
+          <div id="heroDots" class="flex items-center gap-2"></div>
+          <div class="flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">HCV &amp; Tippers</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">MCV &amp; Cargo</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-200">LCV &amp; 4-Wheelers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Floating Motion Glass Live Telemetry Console -->
+      <div class="lg:col-span-5 motion-hero-in motion-delay-3">
+        <div class="motion-bento-card rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+          <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-3.5">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-red-500 block">Live Supply Telemetry</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Somani Auto Supply Hub</h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 font-mono text-[10px] font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+              LIVE OEM
+            </span>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold block">Heritage</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-white font-mono mt-1 block">27<span class="text-red-500">+</span></span>
+              <span class="text-[11px] text-slate-400">Years Serving Fleets</span>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold block">Network</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-white font-mono mt-1 block">10</span>
+              <span class="text-[11px] text-slate-400">Branches (CG &amp; MP)</span>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold block">OEM Brands</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-white font-mono mt-1 block">08</span>
+              <span class="text-[11px] text-slate-400">Authorized Partners</span>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold block">Segments</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-red-500 font-mono mt-1 block">CV+4W</span>
+              <span class="text-[11px] text-slate-400">Trucks &amp; 4-Wheelers</span>
+            </div>
+          </div>
+
+          <!-- Quick Category Jump Pills -->
+          <div class="relative z-10 pt-1 space-y-2">
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 block">Direct Stock Channels</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openShopPortalWithPG('PG1')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-red-600 border border-white/10 hover:border-red-500 text-xs font-bold text-white transition cursor-pointer">
+                <span>Engine &amp; Gear</span>
                 <span>&rarr;</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="mt-5 sm:mt-8 flex items-center justify-between">
-            <div id="heroDots" class="flex items-center gap-2"></div>
-            <div class="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-sky-300 bg-slate-900/75 border border-white/15 px-2.5 py-1 rounded-md">
-              Raipur HQ &bull; 10 Branches
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- BAND 2: ABOUT US SPLIT LAYOUT + OVERLAPPING "27 YEARS" BLUE CARD -->
-      <section id="aboutCorporate" class="bg-white py-7 sm:py-16 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div class="lg:col-span-6 relative pb-6 sm:pb-0 sm:pr-10">
-              <div class="rounded-lg overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-slate-900">
-                <img
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=88"
-                  alt="Somani Auto Commercial Engineering & Parts Inspection"
-                  class="w-full h-full object-cover corp-img-frame"
-                />
-              </div>
-
-              <div class="uno-exp-bracket bg-[#0B4F9F] text-white p-3.5 sm:p-6 rounded-lg shadow-xl w-44 sm:w-64 -mt-10 ml-auto mr-2 sm:mt-0 sm:mr-0 sm:absolute sm:bottom-6 sm:right-0">
-                <p class="text-xs sm:text-sm font-semibold text-blue-100">More Than</p>
-                <div class="text-3xl sm:text-6xl font-extrabold font-mono tracking-tight my-0.5">27+</div>
-                <p class="text-xs sm:text-sm font-bold leading-snug text-white">Years of<br />Serving Fleets</p>
-              </div>
-            </div>
-
-            <div class="lg:col-span-6 space-y-4">
-              <div class="uno-accent-bar"></div>
-              <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">ABOUT US</p>
-              <h3 class="text-2xl sm:text-4xl font-extrabold text-[#0B4F9F] uppercase tracking-tight leading-tight">
-                LEADING COMMERCIAL VEHICLE PARTS, OILS &amp; ILLIQUID STOCK PARTNER
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <strong class="text-slate-900">Somani Auto Pvt. Ltd.</strong>, headquartered in <strong class="text-slate-900">Raipur, Chhattisgarh</strong>, brings <strong class="text-slate-900">27+ years of experience</strong> dedicated exclusively to <strong class="text-slate-900">Commercial Vehicle Spare Parts, Automotive Oils &amp; Lubricants, and Illiquid Stock</strong>.
-              </p>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Operating across <strong class="text-slate-900">10 branches</strong> in Chhattisgarh and Madhya Pradesh alongside <strong class="text-slate-900">Tata Motors, Cummins, Holset, JOST, RSB, SKF Bearing, DRiV, and Uno Minda</strong>, we supply genuine parts and bulk fleet lubricants with dependable regional reach.
-              </p>
-              <div class="pt-2">
-                <button type="button" onclick="openShopPortal()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0072CE] hover:text-[#0B4F9F] transition cursor-pointer">
-                  <span>Open Shop Now Portal</span>
-                  <span>&rarr;</span>
-                </button>
-              </div>
+              </button>
+              <button type="button" onclick="openShopPortalWithPG('PG6')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-red-600 border border-white/10 hover:border-red-500 text-xs font-bold text-white transition cursor-pointer">
+                <span>Oils &amp; Lubes</span>
+                <span>&rarr;</span>
+              </button>
+              <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-red-600 border border-white/10 hover:border-red-500 text-xs font-bold text-white transition cursor-pointer">
+                <span>Tata Genuine</span>
+                <span>&rarr;</span>
+              </button>
+              <button type="button" onclick="openShopPortal()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-red-600/20 hover:bg-red-600 border border-red-500/40 text-xs font-bold text-red-200 hover:text-white transition cursor-pointer">
+                <span>All Live Parts</span>
+                <span>&rarr;</span>
+              </button>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <!-- BAND 3: CORE COMMERCIAL VERTICALS (2x2 UNO MINDA FEATURE CARDS WITH HIGH-RES PHOTOS) -->
-      <section id="verticalsSection" class="bg-[#F8FAFC] py-7 sm:py-14 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <div class="uno-accent-bar mx-auto"></div>
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-500">EXCLUSIVELY COMMERCIAL VEHICLES</p>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-[#0B4F9F] uppercase tracking-tight">
-              SPECIALIZED VERTICALS &amp; SUPPLY CAPABILITIES
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500">Dedicated commercial fleet inventory across parts, lubricants, and legacy illiquid assemblies</p>
-          </div>
+<!-- ====================================================================== -->
+<!-- SECTION 2: INFINITE MOTION OEM BRAND TICKER (8 APPROVED PARTNERS ONLY) -->
+<!-- ====================================================================== -->
+<section class="bg-[#07080c] border-b border-white/10 py-5 sm:py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-3 flex items-center justify-between">
+    <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.22em] text-red-500">Authorized OEM Supply Line</span>
+    <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 hidden sm:inline">Hover to Pause &bull; Click Brand to Filter Live Stock</span>
+  </div>
+  <div class="motion-marquee-wrap">
+    <div class="motion-marquee-track">
+      <!-- Track Set A -->
+      <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/tata.png" alt="Tata Motors" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Tata Motors</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/cummins.jpg" alt="Cummins" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Cummins</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/holset.png" alt="Holset" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Holset Turbo</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('JOST')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/jost.jpg" alt="JOST" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">JOST</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('RSB')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/rsb.png" alt="RSB" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">RSB Axles</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('SKF')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/skf.png" alt="SKF Bearing" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">SKF Bearing</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('DRiV')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/driv.jpg" alt="DRiV" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">DRiV</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/unominda.jpg" alt="Uno Minda" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Uno Minda</span>
+      </button>
+      <!-- Track Set B (Seamless Loop Clone) -->
+      <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/tata.png" alt="Tata Motors" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Tata Motors</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/cummins.jpg" alt="Cummins" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Cummins</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/holset.png" alt="Holset" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Holset Turbo</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('JOST')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/jost.jpg" alt="JOST" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">JOST</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('RSB')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/rsb.png" alt="RSB" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">RSB Axles</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('SKF')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/skf.png" alt="SKF Bearing" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">SKF Bearing</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('DRiV')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/driv.jpg" alt="DRiV" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">DRiV</span>
+      </button>
+      <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#11131b] border border-white/10 hover:border-red-500/60 transition shrink-0 cursor-pointer">
+        <span class="sa-logo-pod w-12 h-8 rounded-lg bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/unominda.jpg" alt="Uno Minda" class="max-h-full max-w-full object-contain" /></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-white">Uno Minda</span>
+      </button>
+    </div>
+  </div>
+</section>
 
-          <div class="grid grid-cols-2 md:grid-cols-2 gap-2.5 sm:gap-5">
-            <!-- Card 1: Commercial Vehicle Parts -->
-            <div onclick="openShopPortalWithPG('PG1')" class="card-4d-blue group rounded-xl overflow-hidden text-white grid grid-cols-1 sm:grid-cols-12 cursor-pointer">
-              <div class="sm:col-span-5 aspect-[16/10] sm:aspect-auto overflow-hidden bg-slate-900">
-                <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1400&q=88" alt="Commercial Vehicle Engine & Drivetrain Parts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-center space-y-2">
-                <h4 class="text-base sm:text-lg font-extrabold uppercase tracking-wide">COMMERCIAL VEHICLE PARTS</h4>
-                <p class="text-xs text-blue-100 leading-relaxed">
-                  Genuine HCV, MCV &amp; LCV engine components, turbochargers, axles, clutches, brakes, bearings, and electrical parts.
-                </p>
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 pt-1">
-                  Open in Shop Portal &rarr;
-                </span>
-              </div>
+<!-- ====================================================================== -->
+<!-- SECTION 3: MOTION BENTO GRID — HEAVY TRUCKS & 4-WHEELERS VERTICALS     -->
+<!-- ====================================================================== -->
+<section id="verticalsSection" class="relative bg-[#040406] py-14 sm:py-20 border-b border-white/10 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+    <div class="motion-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-red-500">Specialized Supply Verticals</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1.5">
+          Engineered for <span class="motion-red-text">Trucks &amp; 4-Wheelers</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
+          Dedicated OEM spare parts inventory across heavy commercial trucks, LCVs, 4-wheelers, lubricants, and hard-to-find legacy assemblies.
+        </p>
+      </div>
+      <button type="button" onclick="openShopPortal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-red-500/40 bg-red-600/10 hover:bg-red-600 text-red-300 hover:text-white text-xs font-extrabold uppercase tracking-wider transition shrink-0 cursor-pointer">
+        <span>Browse Full Inventory</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+      <!-- Bento Card 1: Heavy Commercial Trucks -->
+      <div onclick="openShopPortalWithPG('PG1')" class="motion-reveal motion-bento-card lg:col-span-7 rounded-3xl p-5 sm:p-7 cursor-pointer group flex flex-col justify-between min-h-[260px]">
+        <img loading="lazy" decoding="async" src="assets/images/products/precision-parts.jpg" alt="Heavy Truck Engine & Drivetrain Spares" class="absolute inset-0 w-full h-full object-cover opacity-25 group-hover:opacity-35 group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/75 to-transparent"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-widest">Heavy Trucks &bull; HCV / MCV</span>
+          <span class="font-mono text-xs text-slate-400">01 / PG1–PG5</span>
+        </div>
+        <div class="relative z-10 mt-10 space-y-2">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-red-400 transition">Heavy Truck Drivetrain, Engine &amp; Axles</h3>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
+            Genuine diesel engine aggregates, Holset turbochargers, gearboxes, RSB propeller shafts, rear axles, fifth-wheel couplings, and air brake valves for highway &amp; mining tippers.
+          </p>
+          <span class="inline-flex items-center gap-1.5 pt-2 text-xs font-extrabold uppercase tracking-wider text-red-400 group-hover:translate-x-1 transition">
+            Open Truck Parts &rarr;
+          </span>
+        </div>
+      </div>
+
+      <!-- Bento Card 2: 4-Wheelers & LCV Spares -->
+      <div onclick="openShopPortal()" class="motion-reveal motion-bento-card lg:col-span-5 rounded-3xl p-5 sm:p-7 cursor-pointer group flex flex-col justify-between min-h-[260px]">
+        <img loading="lazy" decoding="async" src="assets/images/products/brake-system.jpg" alt="4-Wheeler Brakes, Clutches & Suspension" class="absolute inset-0 w-full h-full object-cover opacity-25 group-hover:opacity-35 group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/75 to-transparent"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[10px] font-extrabold uppercase tracking-widest">4-Wheelers &amp; LCVs</span>
+          <span class="font-mono text-xs text-slate-400">02 / ALL PGs</span>
+        </div>
+        <div class="relative z-10 mt-10 space-y-2">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-red-400 transition">4-Wheeler Brakes, Bearings &amp; Electricals</h3>
+          <p class="text-xs sm:text-sm text-slate-300">
+            OEM brake discs &amp; pads, SKF wheel hub bearings, clutches, DRiV steering &amp; suspension, rubber mounts, and Uno Minda switches, horns &amp; sensors.
+          </p>
+          <span class="inline-flex items-center gap-1.5 pt-2 text-xs font-extrabold uppercase tracking-wider text-red-400 group-hover:translate-x-1 transition">
+            Explore 4-Wheeler Parts &rarr;
+          </span>
+        </div>
+      </div>
+
+      <!-- Bento Card 3: Commercial Oils & Lubricants -->
+      <div onclick="openShopPortalWithPG('PG6')" class="motion-reveal motion-bento-card lg:col-span-4 rounded-3xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between min-h-[220px]">
+        <img loading="lazy" decoding="async" src="assets/images/products/bearing.jpg" alt="Commercial Oils & Lubricants" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/80 to-transparent"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[10px] font-extrabold uppercase tracking-widest">Oils &amp; Lubes</span>
+          <span class="font-mono text-xs text-slate-400">PG6</span>
+        </div>
+        <div class="relative z-10 mt-6 space-y-1.5">
+          <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">Heavy-Duty Oils &amp; Greases</h3>
+          <p class="text-xs text-slate-300">Diesel engine oils, transmission &amp; differential gear oils, wheel bearing greases, and coolants for high-mileage fleets.</p>
+          <span class="inline-flex items-center gap-1 pt-2 text-xs font-extrabold uppercase tracking-wider text-red-400">Explore PG6 Oils &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Bento Card 4: Illiquid & Legacy Stock -->
+      <div onclick="openShopPortal()" class="motion-reveal motion-bento-card lg:col-span-4 rounded-3xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between min-h-[220px]">
+        <img loading="lazy" decoding="async" src="assets/images/products/rubber-parts.jpg" alt="Illiquid & Legacy Commercial Parts" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/80 to-transparent"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[10px] font-extrabold uppercase tracking-widest">Rare Stock</span>
+          <span class="font-mono text-xs text-slate-400">READY</span>
+        </div>
+        <div class="relative z-10 mt-6 space-y-1.5">
+          <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">Illiquid &amp; Legacy Stock</h3>
+          <p class="text-xs text-slate-300">Hard-to-find, slow-moving, and legacy commercial truck &amp; 4-wheeler assemblies ready for immediate dealer dispatch.</p>
+          <span class="inline-flex items-center gap-1 pt-2 text-xs font-extrabold uppercase tracking-wider text-red-400">Check Availability &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Bento Card 5: 10-Branch Regional Dispatch -->
+      <div onclick="document.getElementById('branchNetwork').scrollIntoView({behavior:'smooth'})" class="motion-reveal motion-bento-card lg:col-span-4 rounded-3xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between min-h-[220px]">
+        <img loading="lazy" decoding="async" src="assets/images/products/brake-disc.jpg" alt="10-Branch Regional Supply" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/80 to-transparent"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[10px] font-extrabold uppercase tracking-widest">CG &amp; MP Hub</span>
+          <span class="font-mono text-xs text-slate-400">10 HUBS</span>
+        </div>
+        <div class="relative z-10 mt-6 space-y-1.5">
+          <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">10-Branch Express Dispatch</h3>
+          <p class="text-xs text-slate-300">Raipur HQ plus 9 regional branches across Chhattisgarh &amp; Madhya Pradesh ensuring rapid counter &amp; fleet fulfillment.</p>
+          <span class="inline-flex items-center gap-1 pt-2 text-xs font-extrabold uppercase tracking-wider text-red-400">View All 10 Branches &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 4: MOTION.AI 3-STEP SMART PROCUREMENT WORKFLOW                 -->
+<!-- ====================================================================== -->
+<section id="workflowSection" class="relative bg-[#07080d] py-14 sm:py-18 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+    <div class="motion-reveal text-center max-w-2xl mx-auto space-y-2">
+      <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-red-500">Zero-Friction Ordering</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        From Part Number to <span class="motion-red-text">Fleet Dispatch</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <div class="motion-reveal motion-bento-card rounded-3xl p-6 space-y-3">
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="w-10 h-10 rounded-2xl bg-red-600/20 border border-red-500/40 text-red-400 font-mono font-extrabold text-sm flex items-center justify-center">01</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Instant Lookup</span>
+        </div>
+        <h3 class="relative z-10 text-lg font-extrabold text-white">Search Live Stock &amp; Multi-Angle Photos</h3>
+        <p class="relative z-10 text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Filter by OEM brand, PG1–PG6 hierarchy, or exact part number and zoom into high-resolution multi-angle part photos before ordering.
+        </p>
+      </div>
+
+      <div class="motion-reveal motion-bento-card rounded-3xl p-6 space-y-3">
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="w-10 h-10 rounded-2xl bg-red-600/20 border border-red-500/40 text-red-400 font-mono font-extrabold text-sm flex items-center justify-center">02</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Dealer Pricing</span>
+        </div>
+        <h3 class="relative z-10 text-lg font-extrabold text-white">Unlock Verified Net Dealer Rates</h3>
+        <p class="relative z-10 text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Registered dealers sign in with password or instant Email OTP to view net dealer pricing, real-time stock counts, and Location 1/2 availability.
+        </p>
+      </div>
+
+      <div class="motion-reveal motion-bento-card rounded-3xl p-6 space-y-3">
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="w-10 h-10 rounded-2xl bg-red-600/20 border border-red-500/40 text-red-400 font-mono font-extrabold text-sm flex items-center justify-center">03</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Fast Turnaround</span>
+        </div>
+        <h3 class="relative z-10 text-lg font-extrabold text-white">One-Click Enquiry &amp; 10-Branch Dispatch</h3>
+        <p class="relative z-10 text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Add parts to your Enquiry Basket and submit directly to the Somani Auto Raipur HQ sales desk for rapid dispatch across CG &amp; MP.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 5: CORPORATE LEGACY SHOWCASE (#aboutCorporate)                 -->
+<!-- ====================================================================== -->
+<section id="aboutCorporate" class="relative bg-[#040406] py-14 sm:py-20 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Visual Showcase Column -->
+      <div class="lg:col-span-5 motion-reveal relative">
+        <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-[#101218] shadow-2xl aspect-[4/3]">
+          <img loading="lazy" decoding="async" src="assets/images/hero-parts.jpg" alt="Somani Auto Commercial Parts & Engineering" class="w-full h-full object-cover hover:scale-105 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#040406]/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+            <div class="rounded-2xl bg-[#040406]/85 border border-red-500/40 backdrop-blur-md px-4 py-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-red-400 block">More Than</span>
+              <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono leading-none">27+</span>
+              <span class="text-[11px] text-slate-300 block mt-0.5">Years Serving Fleets</span>
             </div>
-
-            <!-- Card 2: Commercial Oils & Lubricants -->
-            <div onclick="openShopPortalWithPG('PG6')" class="card-4d group rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 cursor-pointer">
-              <div class="sm:col-span-5 aspect-[16/10] sm:aspect-auto overflow-hidden bg-slate-900">
-                <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1400&q=88" alt="Commercial Oils and Lubricants" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-center space-y-2">
-                <h4 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0B4F9F]">COMMERCIAL OILS &amp; LUBRICANTS</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  Heavy-duty commercial diesel engine oils, gear &amp; differential lubricants, wheel bearing greases, and coolants.
-                </p>
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0072CE] pt-1">
-                  Explore Oils in Portal &rarr;
-                </span>
-              </div>
-            </div>
-
-            <!-- Card 3: Illiquid Stock -->
-            <div onclick="openShopPortal()" class="card-4d group rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 cursor-pointer">
-              <div class="sm:col-span-5 aspect-[16/10] sm:aspect-auto overflow-hidden bg-slate-900">
-                <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=88" alt="Illiquid Commercial Vehicle Stock Warehouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-center space-y-2">
-                <h4 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0B4F9F]">ILLIQUID &amp; LEGACY STOCK</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  Specialized stock of hard-to-find, slow-moving, and legacy commercial vehicle parts ready for fleet &amp; dealer fulfillment.
-                </p>
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0072CE] pt-1">
-                  Check Stock in Portal &rarr;
-                </span>
-              </div>
-            </div>
-
-            <!-- Card 4: 10-Branch Regional Supply -->
-            <div onclick="document.getElementById('branchNetwork').scrollIntoView({behavior:'smooth'})" class="card-4d group rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 cursor-pointer">
-              <div class="sm:col-span-5 aspect-[16/10] sm:aspect-auto overflow-hidden bg-slate-900">
-                <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=88" alt="Commercial Highway Fleet Across 10 Branches" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-center space-y-2">
-                <h4 class="text-base sm:text-lg font-extrabold uppercase tracking-wide text-slate-900 group-hover:text-[#0B4F9F]">10-BRANCH REGIONAL SUPPLY</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  Raipur HQ plus 9 branches across Chhattisgarh &amp; Madhya Pradesh ensuring wide commercial coverage and fast dispatch.
-                </p>
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0072CE] pt-1">
-                  View All 10 Branches &rarr;
-                </span>
-              </div>
-            </div>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[10px] font-extrabold uppercase tracking-widest text-white">
+              Raipur HQ
+            </span>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- BAND 4: AUTHORIZED VENDOR & OEM PARTNERS (8 PARTNERS) -->
-      <section id="vendorPartners" class="bg-white py-7 sm:py-14 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-7">
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <div class="uno-accent-bar mx-auto"></div>
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-500">ASSURANCE OF QUALITY AND GENUINE OEM STANDARDS</p>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-[#0B4F9F] uppercase tracking-tight">
-              AUTHORIZED VENDOR &amp; OEM PARTNERS
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500">Tap any vendor partner to open their parts directly in the Shop Now Portal</p>
+      <!-- Copy Column -->
+      <div class="lg:col-span-7 motion-reveal space-y-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-red-500">About Somani Auto Pvt. Ltd.</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          CENTRAL INDIA'S TRUSTED <span class="motion-red-text">TRUCK &amp; 4-WHEELER</span> OEM SPARES PARTNER
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Headquartered in Raipur, Chhattisgarh, <strong class="text-white">Somani Auto Pvt. Ltd.</strong> brings over 27 years of specialized experience in genuine Commercial Truck Spare Parts, 4-Wheeler Components, Heavy-Duty Lubricants, and Illiquid Stock.
+        </p>
+        <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+          Operating across 10 branches in Chhattisgarh and Madhya Pradesh alongside <strong class="text-slate-200">Tata Motors, Cummins, Holset, JOST, RSB, SKF Bearing, DRiV, and Uno Minda</strong>, we deliver verified OEM reliability and fast regional stock turnaround to dealers, fleet operators, and workshops.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button type="button" onclick="openShopPortal()" class="motion-red-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider cursor-pointer">
+            <span>Open Shop Now Portal</span>
+            <span>&rarr;</span>
+          </button>
+          <a href="#branchNetwork" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/15 bg-white/5 hover:border-red-500/50 text-slate-200 hover:text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition">
+            <span>Find Nearest Branch</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 6: AUTHORIZED VENDOR & OEM PARTNERS WALL (#vendorPartners)     -->
+<!-- ====================================================================== -->
+<section id="vendorPartners" class="relative bg-[#07080d] py-14 sm:py-20 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+    <div class="motion-reveal text-center max-w-3xl mx-auto space-y-2.5">
+      <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-red-500">Assurance of Genuine OEM Standards</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Authorized Vendor &amp; <span class="motion-red-text">OEM Partners</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400">
+        Tap any authorized OEM partner below to filter their live spare parts directly inside the Shop Portal.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+      <button type="button" onclick="openShopPortalWithBrand('TATA')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/tata.png" alt="Tata Motors" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
           </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
-            <!-- 1. TATA MOTORS LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('TATA')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/tata.png" alt="Tata Motors Logo" class="max-h-full max-w-full object-contain" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">Tata Motors</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Genuine Commercial Vehicle Spares</p>
-              </div>
-            </button>
-
-            <!-- 2. CUMMINS LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/cummins.jpg" alt="Cummins Logo" class="max-h-full max-w-full object-contain rounded" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">Cummins</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Heavy-Duty Diesel Engine Parts</p>
-              </div>
-            </button>
-
-            <!-- 3. HOLSET LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/holset.png" alt="Holset Turbochargers Logo" class="max-h-full max-w-full object-contain" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">Holset</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Commercial Turbocharger Systems</p>
-              </div>
-            </button>
-
-            <!-- 4. JOST LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('JOST')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/jost.jpg" alt="JOST Logo" class="max-h-full max-w-full object-contain" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">JOST</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Fifth Wheel Couplings &amp; Landing Gear</p>
-              </div>
-            </button>
-
-            <!-- 5. RSB LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('RSB')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/rsb.png" alt="RSB Transmissions Logo" class="max-h-full max-w-full object-contain" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">RSB</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Propeller Shafts &amp; Axle Aggregates</p>
-              </div>
-            </button>
-
-            <!-- 6. SKF BEARING LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('SKF')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/skf.png" alt="SKF Bearing Logo" class="max-h-full max-w-full object-contain rounded" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">SKF Bearing</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Wheel Hub &amp; Taper Roller Bearings</p>
-              </div>
-            </button>
-
-            <!-- 7. DRiV LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('DRIV')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-slate-950 rounded-lg p-2 border border-slate-800 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/driv.jpg" alt="DRiV Logo" class="max-h-full max-w-full object-contain" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">DRiV</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Engine Sealing, Steering &amp; Ride Control</p>
-              </div>
-            </button>
-
-            <!-- 8. UNO MINDA LOGO -->
-            <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="card-4d group rounded-xl p-3.5 sm:p-5 text-center cursor-pointer flex flex-col items-center justify-between">
-              <div class="h-20 sm:h-24 w-full flex items-center justify-center bg-white rounded-lg p-2 border border-slate-100 group-hover:scale-105 transition-transform">
-                <img src="assets/images/vendors/unominda.jpg" alt="Uno Minda Logo" class="max-h-full max-w-full object-contain" />
-              </div>
-              <div class="mt-3">
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0B4F9F]">Uno Minda</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Switches, Lighting, Horns &amp; Sensors</p>
-              </div>
-            </button>
-          </div>
-
-          <div class="text-center pt-1">
-            <button type="button" onclick="openShopPortal()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0072CE] hover:text-[#0B4F9F] transition cursor-pointer">
-              <span>Launch Shop Now Portal</span>
-              <span>&rarr;</span>
-            </button>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">Tata Motors</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Genuine Commercial &amp; 4W Spares</p>
           </div>
         </div>
-      </section>
+      </button>
 
-      <!-- BAND 5: 10-BRANCH REGIONAL NETWORK + DEEP BLUE KPI BANNER -->
-      <section id="branchNetwork" class="bg-[#F8FAFC] pt-7 sm:pt-14">
+      <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/cummins.jpg" alt="Cummins" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">Cummins</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Heavy-Duty Diesel Engine Parts</p>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/holset.png" alt="Holset" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">Holset</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Commercial Turbocharger Systems</p>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" onclick="openShopPortalWithBrand('JOST')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/jost.jpg" alt="JOST" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">JOST</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Fifth Wheel Couplings &amp; Landing Gear</p>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" onclick="openShopPortalWithBrand('RSB')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/rsb.png" alt="RSB" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">RSB</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Propeller Shafts &amp; Axle Aggregates</p>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" onclick="openShopPortalWithBrand('SKF')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/skf.png" alt="SKF Bearing" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">SKF Bearing</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Wheel Hub &amp; Taper Roller Bearings</p>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" onclick="openShopPortalWithBrand('DRiV')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/driv.jpg" alt="DRiV" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">DRiV</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Engine Sealing, Steering &amp; Ride Control</p>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="motion-reveal motion-bento-card rounded-2xl p-4 sm:p-5 text-left group cursor-pointer">
+        <div class="relative z-10 space-y-3.5">
+          <div class="sa-logo-pod h-14 sm:h-16 rounded-xl bg-white p-2.5 flex items-center justify-center">
+            <img loading="lazy" decoding="async" src="assets/images/vendors/unominda.jpg" alt="Uno Minda" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-red-400 transition">Uno Minda</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Switches, Lighting, Horns &amp; Sensors</p>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="motion-reveal text-center pt-2">
+      <button type="button" onclick="openShopPortal()" class="motion-red-btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider cursor-pointer">
+        <span>Launch Shop Now Portal</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="branchNetwork" class="bg-[#040406] pt-14 sm:pt-20 pb-8 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-10 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-2">
@@ -824,7 +1101,7 @@
               </svg>
             </div>
             <p class="text-sm font-bold text-slate-800">Tap to Scan Label for OCR Autofill</p>
-            <p class="text-xs text-slate-500">Reads TATA/Eicher labels to autofill fields (you can cut &times; photo after scan)</p>
+            <p class="text-xs text-slate-500">Reads TATAlabels to autofill fields (you can cut &times; photo after scan)</p>
           </div>
         </div>
 
@@ -912,7 +1189,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Brand / OEM</label>
-              <input id="fBrand" value="TATA / OEM" placeholder="TATA, EICHER, BOSCH..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:bg-white focus:outline-none focus:border-brand-blue" />
+              <input id="fBrand" value="TATA / OEM" placeholder="TATA, BOSCH..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:bg-white focus:outline-none focus:border-brand-blue" />
             </div>
           </div>
 
@@ -1613,6 +1890,6 @@
     <div id="zoomThumbsBar" class="hidden px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar shrink-0"></div>
   </div>
 
-  <script src="app.js?v=20261128-zoomfix1"></script>
+  <script src="app.js?v=20261214-motionai2"></script>
 </body>
 </html>

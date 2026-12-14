@@ -1,75 +1,418 @@
+/* ==========================================================================
+   SOMANI AUTO PVT. LTD. — MOTION.AI-INSPIRED BLACK & RED PORTAL (v20261214)
+   Obsidian Carbon Surfaces + Racing Crimson Accents + 60fps GPU Motion
+   ========================================================================== */
+
+:root {
+  --sa-bg: #040406;
+  --sa-surface: #0b0c10;
+  --sa-surface-2: #12141c;
+  --sa-surface-3: #191c26;
+  --sa-border: rgba(255, 255, 255, 0.09);
+  --sa-border-red: rgba(239, 68, 68, 0.48);
+  --sa-red: #dc2626;
+  --sa-red-bright: #ef4444;
+  --sa-red-glow: rgba(220, 38, 38, 0.42);
+  --sa-text: #f8fafc;
+  --sa-text-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--sa-bg);
+}
+
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--sa-bg) !important;
+  color: var(--sa-text) !important;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
 }
 
+/* Smooth GPU Ken Burns Hero Layers */
 .bg-4k-layer {
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  transition: background-image 0.9s ease-in-out, opacity 1.1s ease-in-out, transform 8s ease-out;
+  will-change: transform, opacity;
+  transition: background-image 0.9s ease-in-out, opacity 1.15s ease-in-out, transform 8.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.white-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+/* Motion.ai Precision Grid + Floating Crimson Orbs */
+.motion-carbon-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes motionPulseGlow {
+  0%, 100% { opacity: 0.38; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.72; transform: translate3d(14px, -12px, 0) scale(1.1); }
+}
+
+.motion-red-orb {
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.46) 0%, rgba(185, 28, 28, 0.14) 44%, transparent 72%);
+  filter: blur(48px);
+  animation: motionPulseGlow 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Animated Conic/Border Shimmer for Hero Command Bar */
+@keyframes motionBeamSlide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.motion-cmd-shell {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 1.25rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(239,68,68,0.85), rgba(255,255,255,0.22), rgba(220,38,38,0.75), rgba(255,255,255,0.12));
+  background-size: 200% 100%;
+  animation: motionBeamSlide 5s linear infinite;
+  box-shadow: 0 20px 50px -20px rgba(220, 38, 38, 0.55);
+}
+
+.motion-cmd-inner {
+  background: rgba(9, 10, 15, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: calc(1.25rem - 1.5px);
+}
+
+/* Hero Kinetic Headline Entrance */
+@keyframes motionFadeUp {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.motion-hero-in { animation: motionFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.motion-delay-1 { animation-delay: 0.08s; }
+.motion-delay-2 { animation-delay: 0.18s; }
+.motion-delay-3 { animation-delay: 0.28s; }
+.motion-delay-4 { animation-delay: 0.38s; }
+
+/* Scroll-Triggered Reveals */
+.motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Infinite OEM Partner Marquee */
+@keyframes motionMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.motion-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.motion-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  animation: motionMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.motion-marquee-wrap:hover .motion-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Interactive Cursor-Spotlight & Subtle 3D Tilt Bento Cards */
+.motion-bento-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(20, 22, 31, 0.94) 0%, rgba(9, 10, 14, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+}
+
+.motion-bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    440px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(239, 68, 68, 0.22),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.motion-bento-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ef4444, #ffffff, #ef4444, transparent);
+  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 3;
 }
 
 @media (hover: hover) {
-  .white-card:hover {
-    border-color: rgba(27, 86, 158, 0.35);
-    box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.12);
-    transform: translateY(-2px);
+  .motion-bento-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(239, 68, 68, 0.52);
+    box-shadow: 0 24px 48px -18px rgba(220, 38, 38, 0.36), 0 0 0 1px rgba(239, 68, 68, 0.18);
+  }
+  .motion-bento-card:hover::before { opacity: 1; }
+  .motion-bento-card:hover::after { left: 100%; }
+}
+
+/* Racing-Red Primary CTA */
+.motion-red-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
+  box-shadow: 0 10px 28px -8px rgba(220, 38, 38, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+.motion-red-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -8px rgba(239, 68, 68, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+}
+
+/* Metallic Crimson Gradient Accent Text */
+.motion-red-text {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ef4444 45%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Floating Dark Glass Sticky Header */
+.motion-header {
+  background: rgba(5, 5, 8, 0.82) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.085) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.motion-header.is-scrolled {
+  background: rgba(4, 4, 6, 0.96) !important;
+  box-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(220, 38, 38, 0.28);
+}
+
+/* ==========================================================================
+   FULL PORTAL BLACK & RED THEME OVERRIDES (Shop, Modals, Admin, Branches)
+   ========================================================================== */
+body.motion-black-portal .white-card {
+  background: linear-gradient(160deg, #11131a 0%, #0a0b10 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  color: #f8fafc !important;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (hover: hover) {
+  body.motion-black-portal .white-card:hover {
+    border-color: rgba(239, 68, 68, 0.52) !important;
+    box-shadow: 0 16px 34px -12px rgba(220, 38, 38, 0.34) !important;
+    transform: translateY(-3px);
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Convert light Tailwind cards/surfaces inside Shop, Branches, Admin & Modals to Obsidian */
+body.motion-black-portal #shopPortalView .bg-white,
+body.motion-black-portal #branchNetwork .bg-white,
+body.motion-black-portal #adminView .bg-white,
+body.motion-black-portal #productDetailModal .bg-white,
+body.motion-black-portal #cartDrawer .bg-white,
+body.motion-black-portal #dealerAuthModal .bg-white,
+body.motion-black-portal #adminAuthModal .bg-white,
+body.motion-black-portal #adminPartActionModal .bg-white {
+  background-color: #101218 !important;
+  color: #f1f5f9 !important;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+/* Preserve crisp white logo pods so brand marks stay vivid */
+body.motion-black-portal .sa-keep-white,
+body.motion-black-portal .sa-logo-pod {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
 }
+
+body.motion-black-portal #shopPortalView .bg-slate-50,
+body.motion-black-portal #shopPortalView .bg-slate-100,
+body.motion-black-portal #shopPortalView .bg-\[\#F8FAFC\],
+body.motion-black-portal #branchNetwork,
+body.motion-black-portal #branchNetwork .bg-slate-50,
+body.motion-black-portal #branchNetwork .bg-slate-100,
+body.motion-black-portal #adminView .bg-slate-50,
+body.motion-black-portal #adminView .bg-slate-50\/80,
+body.motion-black-portal #adminView .bg-slate-50\/70,
+body.motion-black-portal #adminView .bg-slate-100,
+body.motion-black-portal #productDetailModal .bg-slate-50,
+body.motion-black-portal #cartDrawer .bg-slate-50,
+body.motion-black-portal #dealerAuthModal .bg-slate-50,
+body.motion-black-portal #adminAuthModal .bg-slate-50 {
+  background-color: #0a0b10 !important;
+}
+
+/* Dark-theme Borders */
+body.motion-black-portal #shopPortalView .border-slate-100,
+body.motion-black-portal #shopPortalView .border-slate-200,
+body.motion-black-portal #shopPortalView .border-slate-300,
+body.motion-black-portal #branchNetwork .border-slate-100,
+body.motion-black-portal #branchNetwork .border-slate-200,
+body.motion-black-portal #branchNetwork .border-slate-300,
+body.motion-black-portal #adminView .border-slate-100,
+body.motion-black-portal #adminView .border-slate-200,
+body.motion-black-portal #adminView .border-slate-300,
+body.motion-black-portal #productDetailModal .border-slate-200,
+body.motion-black-portal #cartDrawer .border-slate-200,
+body.motion-black-portal #dealerAuthModal .border-slate-200,
+body.motion-black-portal #adminAuthModal .border-slate-200 {
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+body.motion-black-portal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+body.motion-black-portal .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* High-Contrast Typography on Obsidian */
+body.motion-black-portal #shopPortalView .text-slate-900,
+body.motion-black-portal #shopPortalView .text-slate-800,
+body.motion-black-portal #branchNetwork .text-slate-900,
+body.motion-black-portal #branchNetwork .text-slate-800,
+body.motion-black-portal #adminView .text-slate-900,
+body.motion-black-portal #adminView .text-slate-800,
+body.motion-black-portal #productDetailModal .text-slate-900,
+body.motion-black-portal #productDetailModal .text-slate-800,
+body.motion-black-portal #cartDrawer .text-slate-900,
+body.motion-black-portal #cartDrawer .text-slate-800,
+body.motion-black-portal #dealerAuthModal .text-slate-900,
+body.motion-black-portal #dealerAuthModal .text-slate-800,
+body.motion-black-portal #adminAuthModal .text-slate-900,
+body.motion-black-portal #adminAuthModal .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+body.motion-black-portal #shopPortalView .text-slate-700,
+body.motion-black-portal #shopPortalView .text-slate-600,
+body.motion-black-portal #branchNetwork .text-slate-700,
+body.motion-black-portal #branchNetwork .text-slate-600,
+body.motion-black-portal #adminView .text-slate-700,
+body.motion-black-portal #adminView .text-slate-600,
+body.motion-black-portal #productDetailModal .text-slate-700,
+body.motion-black-portal #productDetailModal .text-slate-600,
+body.motion-black-portal #cartDrawer .text-slate-700,
+body.motion-black-portal #cartDrawer .text-slate-600,
+body.motion-black-portal #dealerAuthModal .text-slate-700,
+body.motion-black-portal #dealerAuthModal .text-slate-600,
+body.motion-black-portal #adminAuthModal .text-slate-700,
+body.motion-black-portal #adminAuthModal .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+body.motion-black-portal #shopPortalView .text-slate-500,
+body.motion-black-portal #branchNetwork .text-slate-500,
+body.motion-black-portal #adminView .text-slate-500,
+body.motion-black-portal #productDetailModal .text-slate-500,
+body.motion-black-portal #cartDrawer .text-slate-500,
+body.motion-black-portal #dealerAuthModal .text-slate-500,
+body.motion-black-portal #adminAuthModal .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* Soft Tinted Badges & Status Banners Adapted for Dark Mode */
+body.motion-black-portal .bg-blue-50,
+body.motion-black-portal .bg-orange-50 {
+  background-color: rgba(220, 38, 38, 0.14) !important;
+  border-color: rgba(239, 68, 68, 0.36) !important;
+  color: #fca5a5 !important;
+}
+body.motion-black-portal .bg-emerald-50,
+body.motion-black-portal .bg-emerald-50\/80 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  color: #6ee7b7 !important;
+}
+body.motion-black-portal .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #fcd34d !important;
+}
+body.motion-black-portal .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(244, 63, 94, 0.35) !important;
+  color: #fda4af !important;
+}
+body.motion-black-portal .text-emerald-700,
+body.motion-black-portal .text-emerald-800,
+body.motion-black-portal .text-emerald-900 {
+  color: #6ee7b7 !important;
+}
+body.motion-black-portal .text-amber-900 { color: #fde68a !important; }
+body.motion-black-portal .text-rose-700 { color: #fda4af !important; }
+
+/* Inputs, Selects & Textareas on Dark Theme */
+body.motion-black-portal input:not([type="checkbox"]):not([type="radio"]):not(.motion-bare-input),
+body.motion-black-portal select,
+body.motion-black-portal textarea {
+  background-color: #141722 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+body.motion-black-portal input::placeholder,
+body.motion-black-portal textarea::placeholder {
+  color: #64748b !important;
+}
+body.motion-black-portal input:not(.motion-bare-input):focus,
+body.motion-black-portal select:focus,
+body.motion-black-portal textarea:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25) !important;
+  outline: none;
+}
+
+/* Product Image Framing */
+body.motion-black-portal #productGrid img,
+body.motion-black-portal #productTableWrap img,
+body.motion-black-portal #pdMainImg,
+body.motion-black-portal #adminPartsTableWrap img {
+  background-color: #161924;
+}
+
+/* Scrollbar & Utilities */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 @keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
+.modal-animate { animation: modalSlideIn 0.22s ease-out forwards; }
 
-.modal-animate {
-  animation: modalSlideIn 0.22s ease-out forwards;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #1b569e;
-}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #07080c; }
+::-webkit-scrollbar-thumb { background: #262936; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #dc2626; }
 
 #zoomViewport {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
-
 #zoomImg {
   transform-origin: center center;
   will-change: transform;
@@ -77,91 +420,15 @@ body {
   -webkit-user-drag: none;
 }
 
-.corp-badge-shadow {
-  box-shadow: 0 8px 24px -12px rgba(27, 86, 158, 0.22);
-}
-
-.uno-hero-bracket {
-  position: relative;
-  border-left: 3px solid rgba(255, 255, 255, 0.9);
-  border-top: 3px solid rgba(255, 255, 255, 0.9);
-  border-bottom: 3px solid rgba(255, 255, 255, 0.9);
-}
-.uno-hero-bracket::before,
-.uno-hero-bracket::after {
-  content: "";
-  position: absolute;
-  left: -3px;
-  width: 36px;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.9);
-}
-.uno-hero-bracket::before { top: -3px; }
-.uno-hero-bracket::after { bottom: -3px; }
-
-.uno-exp-bracket {
-  position: relative;
-}
-.uno-exp-bracket::after {
-  content: "";
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  bottom: 14px;
-  width: 24px;
-  border-top: 2.5px solid rgba(255, 255, 255, 0.85);
-  border-right: 2.5px solid rgba(255, 255, 255, 0.85);
-  border-bottom: 2.5px solid rgba(255, 255, 255, 0.85);
-  pointer-events: none;
-}
-
-.uno-accent-bar {
-  width: 32px;
-  height: 3px;
-  background: #0072CE;
-  border-radius: 2px;
-}
-
-.corp-img-frame {
-  object-fit: cover;
-  object-position: center 22%;
-}
-
-.btn-4d {
-  box-shadow: 0 5px 0 #083b7a, 0 12px 24px -6px rgba(11, 79, 159, 0.42);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
-}
-.btn-4d:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 0 #083b7a, 0 16px 28px -6px rgba(11, 79, 159, 0.5);
-}
-.btn-4d:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 #083b7a, 0 6px 12px -4px rgba(11, 79, 159, 0.35);
-}
-
-.card-4d {
-  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12), 0 3px 0 #e2e8f0;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
-}
-@media (hover: hover) {
-  .card-4d:hover {
-    transform: translateY(-5px) scale(1.01);
-    border-color: #0072CE;
-    box-shadow: 0 20px 36px -12px rgba(11, 79, 159, 0.24), 0 5px 0 #0072CE;
+@media (prefers-reduced-motion: reduce) {
+  .motion-marquee-track,
+  .motion-red-orb,
+  .motion-hero-in,
+  .motion-cmd-shell {
+    animation: none !important;
   }
-}
-
-.card-4d-blue {
-  background: linear-gradient(145deg, #0d5bb5 0%, #083c7a 100%);
-  box-shadow: 0 14px 30px -10px rgba(11, 79, 159, 0.45), 0 4px 0 #062b59;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-}
-@media (hover: hover) {
-  .card-4d-blue:hover {
-    transform: translateY(-5px) scale(1.01);
-    box-shadow: 0 22px 40px -12px rgba(11, 79, 159, 0.55), 0 6px 0 #041e40;
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
