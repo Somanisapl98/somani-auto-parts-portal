@@ -1,19 +1,20 @@
 /* ==========================================================================
-   SOMANI AUTO PVT. LTD. — 8K AUTOMOTIVE BLACK & RED MOTION PORTAL (v4)
-   - Obsidian Carbon & Racing Crimson Theme
-   - Subtle Precision Auto-Parts & Brand Watermark Across All Sections (Zero Text Obstruction)
-   - 60fps GPU Animations, 3D Hero Stage, Mobile Bottom Dock & Full Dark Portal
+   SOMANI AUTO PVT. LTD. — 8K OBSIDIAN TITANIUM • CRIMSON • COPPER PORTAL (v5)
+   - Full-Bleed Seamless TATA Truck & Exploded Parts Hero Background (Zero Box!)
+   - Bespoke Aesthetic Palette: Obsidian #05060A, Titanium Glass, Rose-Crimson #E11D48, Molten Copper #F97316
+   - Subtle Auto-Parts Watermark Across All Sections + Mobile Bottom Dock
    ========================================================================== */
 
 :root {
-  --sa-bg: #050507;
-  --sa-surface: #0b0c12;
-  --sa-surface-2: #12141d;
-  --sa-surface-3: #191c28;
-  --sa-border: rgba(255, 255, 255, 0.1);
-  --sa-red: #dc2626;
-  --sa-red-bright: #ef4444;
-  --sa-red-glow: rgba(239, 68, 68, 0.5);
+  --sa-bg: #05060a;
+  --sa-surface: #0b0d14;
+  --sa-surface-2: #121520;
+  --sa-surface-3: #1a1e2e;
+  --sa-border: rgba(255, 255, 255, 0.11);
+  --sa-crimson: #e11d48;
+  --sa-red: #ef4444;
+  --sa-copper: #f97316;
+  --sa-amber: #f59e0b;
   --sa-text: #ffffff;
   --sa-text-soft: #e2e8f0;
   --sa-text-muted: #94a3b8;
@@ -39,8 +40,8 @@ body {
 }
 
 /* ==========================================================================
-   AUTOMOTIVE PARTS + SOMANI AUTO SUBTLE WATERMARK LAYER (ALL SECTIONS)
-   Strictly z-index: 0 & low opacity so 100% of text remains razor-sharp!
+   SUBTLE PRECISION AUTO-PARTS WATERMARK LAYER (ALL SECTIONS)
+   Strictly behind content (z-index: 0) so text is 100% crisp & readable
    ========================================================================== */
 .sa-parts-watermark {
   position: relative;
@@ -53,10 +54,10 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.055;
+  opacity: 0.05;
   background-repeat: repeat;
   background-size: 320px 320px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.35'%3E%3Cg transform='translate(58,58)'%3E%3Ccircle r='26'/%3E%3Ccircle r='14'/%3E%3Ccircle r='6'/%3E%3Cpath d='M0-32v8M0 24v8M-32 0h8M24 0h8M-23-23l6 6M17 17l6 6M23-23l-6 6M-17 17l-6 6'/%3E%3C/g%3E%3Cg transform='translate(245,70)'%3E%3Ccircle r='24'/%3E%3Ccircle r='15'/%3E%3Ccircle cx='0' cy='-19.5' r='2.5'/%3E%3Ccircle cx='14' cy='-14' r='2.5'/%3E%3Ccircle cx='19.5' cy='0' r='2.5'/%3E%3Ccircle cx='14' cy='14' r='2.5'/%3E%3Ccircle cx='0' cy='19.5' r='2.5'/%3E%3Ccircle cx='-14' cy='14' r='2.5'/%3E%3Ccircle cx='-19.5' cy='0' r='2.5'/%3E%3Ccircle cx='-14' cy='-14' r='2.5'/%3E%3C/g%3E%3Cg transform='translate(75,245)'%3E%3Ccircle r='22'/%3E%3Ccircle r='9'/%3E%3Cpath d='M-15-8l30 16M-15 8l30-16M0-22v44' stroke-dasharray='3 3'/%3E%3C/g%3E%3Cg transform='translate(250,248)'%3E%3Crect x='-22' y='-14' width='44' height='28' rx='5'/%3E%3Cline x1='-10' y1='-14' x2='-10' y2='14'/%3E%3Cline x1='0' y1='-14' x2='0' y2='14'/%3E%3Cline x1='10' y1='-14' x2='10' y2='14'/%3E%3C/g%3E%3C/g%3E%3Cg transform='rotate(-26 160 160)' fill='%23ffffff' font-family='Inter,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='160' y='152' font-size='13' font-weight='800' letter-spacing='2.4'%3ESOMANI AUTO PVT. LTD.%3C/text%3E%3Ctext x='160' y='169' font-size='8.5' font-weight='700' letter-spacing='2' fill='%23ef4444'%3EGENUINE OEM PARTS %E2%80%A2 TRUCKS &amp; 4W%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.3'%3E%3Cg transform='translate(58,58)'%3E%3Ccircle r='26'/%3E%3Ccircle r='14'/%3E%3Ccircle r='6'/%3E%3Cpath d='M0-32v8M0 24v8M-32 0h8M24 0h8M-23-23l6 6M17 17l6 6M23-23l-6 6M-17 17l-6 6'/%3E%3C/g%3E%3Cg transform='translate(245,70)'%3E%3Ccircle r='24'/%3E%3Ccircle r='15'/%3E%3Ccircle cx='0' cy='-19.5' r='2.5'/%3E%3Ccircle cx='14' cy='-14' r='2.5'/%3E%3Ccircle cx='19.5' cy='0' r='2.5'/%3E%3Ccircle cx='14' cy='14' r='2.5'/%3E%3Ccircle cx='0' cy='19.5' r='2.5'/%3E%3Ccircle cx='-14' cy='14' r='2.5'/%3E%3Ccircle cx='-19.5' cy='0' r='2.5'/%3E%3Ccircle cx='-14' cy='-14' r='2.5'/%3E%3C/g%3E%3Cg transform='translate(75,245)'%3E%3Ccircle r='22'/%3E%3Ccircle r='9'/%3E%3Cpath d='M-15-8l30 16M-15 8l30-16M0-22v44' stroke-dasharray='3 3'/%3E%3C/g%3E%3Cg transform='translate(250,248)'%3E%3Crect x='-22' y='-14' width='44' height='28' rx='5'/%3E%3Cline x1='-10' y1='-14' x2='-10' y2='14'/%3E%3Cline x1='0' y1='-14' x2='0' y2='14'/%3E%3Cline x1='10' y1='-14' x2='10' y2='14'/%3E%3C/g%3E%3C/g%3E%3Cg transform='rotate(-26 160 160)' fill='%23ffffff' font-family='Inter,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='160' y='152' font-size='13' font-weight='800' letter-spacing='2.4'%3ESOMANI AUTO PVT. LTD.%3C/text%3E%3Ctext x='160' y='169' font-size='8.5' font-weight='700' letter-spacing='2' fill='%23fb7185'%3EGENUINE OEM PARTS %E2%80%A2 TRUCKS &amp; 4W%3C/text%3E%3C/g%3E%3C/svg%3E");
 }
 
 .sa-parts-watermark > * {
@@ -65,53 +66,66 @@ body {
 }
 
 #top.sa-parts-watermark::before {
-  opacity: 0.04;
+  opacity: 0.035;
   z-index: 2;
 }
 #shopPortalView.sa-parts-watermark::before {
-  opacity: 0.035;
+  opacity: 0.032;
 }
 
 /* ==========================================================================
-   8K CINEMATIC HERO & MOTION ANIMATIONS
+   FULL-BLEED 8K TATA TRUCK + EXPLODED PARTS HERO BACKGROUND + PARALLAX
    ========================================================================== */
+@keyframes heroBreath8K {
+  0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
+  50% { transform: scale(1.075) translate3d(-8px, -5px, 0); }
+}
+
+.hero-8k-truck-bg {
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background-image: url('assets/images/hero-tata-bg-8k.webp');
+  background-size: cover;
+  background-position: 54% center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: heroBreath8K 16s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 1023px) {
+  .hero-8k-truck-bg {
+    background-position: 56% 18%;
+    opacity: 0.72;
+  }
+}
+
 .bg-4k-layer {
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   will-change: transform, opacity;
-  filter: contrast(1.08) saturate(1.1) brightness(0.45);
   transition: background-image 0.9s ease-in-out, opacity 1.2s ease-in-out, transform 9.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .motion-carbon-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 46px 46px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 @keyframes motionPulseGlow {
-  0%, 100% { opacity: 0.38; transform: translate3d(0, 0, 0) scale(1); }
-  50% { opacity: 0.72; transform: translate3d(12px, -10px, 0) scale(1.1); }
+  0%, 100% { opacity: 0.35; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.68; transform: translate3d(14px, -10px, 0) scale(1.1); }
 }
 
 .motion-red-orb {
-  background: radial-gradient(circle, rgba(220, 38, 38, 0.5) 0%, rgba(153, 27, 27, 0.16) 44%, transparent 72%);
-  filter: blur(52px);
-  animation: motionPulseGlow 7s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.44) 0%, rgba(249, 115, 22, 0.16) 42%, transparent 72%);
+  filter: blur(56px);
+  animation: motionPulseGlow 7.5s ease-in-out infinite;
   pointer-events: none;
-}
-
-@keyframes heroTruckFloat {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -10px, 0) scale(1.022); }
-}
-
-.hero-centerpiece-float {
-  animation: heroTruckFloat 6.2s ease-in-out infinite;
-  will-change: transform;
-  filter: drop-shadow(0 20px 45px rgba(220, 38, 38, 0.32));
 }
 
 @keyframes spinSlowCW {
@@ -122,20 +136,10 @@ body {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
 }
-@keyframes scanBeam {
-  0% { transform: translateY(-100%); opacity: 0; }
-  20% { opacity: 0.85; }
-  80% { opacity: 0.85; }
-  100% { transform: translateY(450%); opacity: 0; }
-}
+.spin-gear-cw { animation: spinSlowCW 34s linear infinite; transform-origin: center; }
+.spin-gear-ccw { animation: spinSlowCCW 24s linear infinite; transform-origin: center; }
 
-.spin-gear-cw { animation: spinSlowCW 28s linear infinite; transform-origin: center; }
-.spin-gear-ccw { animation: spinSlowCCW 20s linear infinite; transform-origin: center; }
-.stage-scan-line {
-  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.85), rgba(255, 255, 255, 0.9), rgba(239, 68, 68, 0.85), transparent);
-  animation: scanBeam 4.4s ease-in-out infinite;
-}
-
+/* Animated Rose-Crimson to Molten-Copper Search Bar Shell */
 @keyframes motionBeamSlide {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
@@ -145,25 +149,26 @@ body {
   position: relative;
   padding: 1.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.16), rgba(239,68,68,0.95), rgba(255,255,255,0.3), rgba(220,38,38,0.85), rgba(255,255,255,0.16));
+  background: linear-gradient(90deg, rgba(255,255,255,0.16), rgba(225,29,72,0.95), rgba(249,115,22,0.9), rgba(255,255,255,0.28), rgba(225,29,72,0.9), rgba(255,255,255,0.16));
   background-size: 200% 100%;
   animation: motionBeamSlide 4.5s linear infinite;
-  box-shadow: 0 14px 38px -14px rgba(220, 38, 38, 0.72);
+  box-shadow: 0 14px 40px -14px rgba(225, 29, 72, 0.72);
 }
 
 .motion-cmd-inner {
-  background: rgba(9, 10, 15, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(9, 11, 18, 0.9);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border-radius: 9999px;
 }
 
+/* Entrance & Scroll Reveal Animations */
 @keyframes motionFadeUp {
   from { opacity: 0; transform: translate3d(0, 22px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-.motion-hero-in { animation: motionFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.motion-hero-in { animation: motionFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .motion-delay-1 { animation-delay: 0.08s; }
 .motion-delay-2 { animation-delay: 0.16s; }
 .motion-delay-3 { animation-delay: 0.25s; }
@@ -180,6 +185,7 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
+/* Infinite OEM Marquee & Reverse 8K Parts Showreel */
 @keyframes motionMarquee {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
@@ -214,13 +220,22 @@ body {
   animation-play-state: paused;
 }
 
+/* Smoked Titanium Glass Bento Cards with Crimson-Copper Spotlight */
 .motion-bento-card {
   position: relative;
-  background: linear-gradient(155deg, rgba(20, 22, 32, 0.92) 0%, rgba(9, 10, 15, 0.97) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(155deg, rgba(19, 22, 34, 0.86) 0%, rgba(9, 11, 17, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
   transform-style: preserve-3d;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.26s ease, box-shadow 0.3s ease;
+}
+
+.motion-glass-telemetry {
+  background: linear-gradient(160deg, rgba(16, 19, 30, 0.72) 0%, rgba(8, 10, 16, 0.84) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .motion-bento-card::before {
@@ -228,9 +243,10 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    440px circle at var(--mx, 50%) var(--my, 20%),
-    rgba(239, 68, 68, 0.24),
-    transparent 60%
+    460px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(225, 29, 72, 0.24),
+    rgba(249, 115, 22, 0.08) 38%,
+    transparent 64%
   );
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -245,81 +261,102 @@ body {
   left: -100%;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ef4444, #ffffff, #ef4444, transparent);
-  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(90deg, transparent, #e11d48, #fb923c, #ffffff, #e11d48, transparent);
+  transition: left 0.58s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
   z-index: 4;
 }
 
 @media (hover: hover) {
   .motion-bento-card:hover {
-    border-color: rgba(239, 68, 68, 0.62);
-    box-shadow: 0 24px 50px -16px rgba(220, 38, 38, 0.44), 0 0 0 1px rgba(239, 68, 68, 0.24);
+    border-color: rgba(244, 63, 94, 0.62);
+    box-shadow: 0 26px 52px -16px rgba(225, 29, 72, 0.42), 0 0 0 1px rgba(249, 115, 22, 0.2);
   }
   .motion-bento-card:hover::before { opacity: 1; }
   .motion-bento-card:hover::after { left: 100%; }
 }
 
+/* Signature Crimson-to-Molten-Copper Primary CTA */
 .motion-red-btn {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
-  box-shadow: 0 10px 30px -6px rgba(220, 38, 38, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 48%, #c2410c 100%);
+  box-shadow: 0 10px 30px -6px rgba(225, 29, 72, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.32);
   transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
 }
 .motion-red-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 38px -6px rgba(239, 68, 68, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  filter: brightness(1.06);
+  box-shadow: 0 18px 40px -6px rgba(244, 63, 94, 0.9), 0 6px 20px -6px rgba(249, 115, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  filter: brightness(1.07);
 }
 
+/* Aesthetic Rose-Crimson to Molten-Amber Gradient Typography */
 .motion-red-text {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ef4444 45%, #dc2626 100%);
+  background: linear-gradient(135deg, #fb7185 0%, #f43f5e 38%, #ef4444 68%, #fb923c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(220, 38, 38, 0.35));
+  filter: drop-shadow(0 3px 18px rgba(225, 29, 72, 0.38));
 }
 
+/* Floating Dark Glass Sticky Header */
 .motion-header {
-  background: rgba(6, 7, 11, 0.86) !important;
+  background: rgba(6, 7, 12, 0.82) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 .motion-header.is-scrolled {
-  background: rgba(5, 5, 8, 0.97) !important;
-  box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.94), 0 1px 0 rgba(239, 68, 68, 0.35);
+  background: rgba(5, 6, 10, 0.96) !important;
+  box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.94), 0 1px 0 rgba(225, 29, 72, 0.38);
 }
 
 .motion-nav-pill {
-  box-shadow: 0 8px 26px -14px rgba(239, 68, 68, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 28px -14px rgba(225, 29, 72, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 .mobile-bottom-dock {
-  background: rgba(8, 9, 14, 0.95);
+  background: rgba(8, 10, 16, 0.96);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.92);
 }
 
 /* ==========================================================================
-   FULL PORTAL BLACK & RED HIGH-CONTRAST OVERRIDES
+   FULL PORTAL HIGH-CONTRAST OBSIDIAN + CRIMSON OVERRIDES
+   (Eliminates ALL stray blue borders/banners including Raipur HQ card!)
    ========================================================================== */
 body.motion-black-portal .white-card {
-  background: linear-gradient(160deg, #12141d 0%, #090a0f 100%) !important;
+  background: linear-gradient(160deg, #121520 0%, #090b11 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.11) !important;
   color: #ffffff !important;
   transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 @media (hover: hover) {
   body.motion-black-portal .white-card:hover {
-    border-color: rgba(239, 68, 68, 0.58) !important;
-    box-shadow: 0 16px 34px -12px rgba(220, 38, 38, 0.38) !important;
+    border-color: rgba(244, 63, 94, 0.6) !important;
+    box-shadow: 0 16px 34px -12px rgba(225, 29, 72, 0.38) !important;
     transform: translateY(-3px);
   }
+}
+
+/* Kill ALL leftover bright-blue borders (e.g. Raipur HQ card in #branchNetwork) */
+body.motion-black-portal .border-\[\#0072CE\],
+body.motion-black-portal .border-\[\#1B569E\],
+body.motion-black-portal .border-\[\#0B4F9F\],
+body.motion-black-portal .border-blue-500,
+body.motion-black-portal .border-blue-600,
+body.motion-black-portal .border-blue-400,
+body.motion-black-portal .border-sky-500,
+body.motion-black-portal .border-brand-blue {
+  border-color: rgba(244, 63, 94, 0.72) !important;
+  box-shadow: 0 0 26px -10px rgba(225, 29, 72, 0.65) !important;
+}
+body.motion-black-portal .ring-blue-500,
+body.motion-black-portal .ring-\[\#0072CE\] {
+  --tw-ring-color: rgba(244, 63, 94, 0.55) !important;
 }
 
 body.motion-black-portal .bg-\[\#0B4F9F\],
@@ -329,16 +366,16 @@ body.motion-black-portal .bg-blue-900,
 body.motion-black-portal .bg-blue-800,
 body.motion-black-portal .bg-blue-700,
 body.motion-black-portal .bg-sky-900 {
-  background: linear-gradient(135deg, #0a0b10 0%, #2a090d 50%, #0a0b10 100%) !important;
-  border-top: 1px solid rgba(239, 68, 68, 0.4) !important;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.4) !important;
+  background: linear-gradient(135deg, #090b11 0%, #2c0912 50%, #1c0c08 100%) !important;
+  border-top: 1px solid rgba(244, 63, 94, 0.4) !important;
+  border-bottom: 1px solid rgba(249, 115, 22, 0.32) !important;
 }
 
 body.motion-black-portal footer,
 body.motion-black-portal footer.bg-white,
 body.motion-black-portal #branchNetwork footer,
 body.motion-black-portal #corporateFrontPage footer {
-  background-color: #050507 !important;
+  background-color: #05060a !important;
   color: #e2e8f0 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
@@ -362,7 +399,7 @@ body.motion-black-portal footer a,
 body.motion-black-portal footer button,
 body.motion-black-portal .text-\[\#0072CE\],
 body.motion-black-portal .text-\[\#0B4F9F\] {
-  color: #f87171 !important;
+  color: #fb7185 !important;
 }
 body.motion-black-portal footer a:hover,
 body.motion-black-portal footer button:hover {
@@ -381,7 +418,7 @@ body.motion-black-portal #cartDrawer .bg-white,
 body.motion-black-portal #dealerAuthModal .bg-white,
 body.motion-black-portal #adminAuthModal .bg-white,
 body.motion-black-portal #adminPartActionModal .bg-white {
-  background-color: #101219 !important;
+  background-color: #10131c !important;
   color: #f8fafc !important;
 }
 
@@ -391,7 +428,7 @@ body.motion-black-portal .sa-logo-pod {
   color: #0f172a !important;
 }
 body.motion-black-portal .sa-logo-pod-dark {
-  background-color: #06070a !important;
+  background-color: #06070c !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
@@ -409,7 +446,7 @@ body.motion-black-portal #productDetailModal .bg-slate-50,
 body.motion-black-portal #cartDrawer .bg-slate-50,
 body.motion-black-portal #dealerAuthModal .bg-slate-50,
 body.motion-black-portal #adminAuthModal .bg-slate-50 {
-  background-color: #090a0f !important;
+  background-color: #090b11 !important;
 }
 
 body.motion-black-portal #shopPortalView .border-slate-100,
@@ -479,9 +516,9 @@ body.motion-black-portal #adminAuthModal .text-slate-500 {
 
 body.motion-black-portal .bg-blue-50,
 body.motion-black-portal .bg-orange-50 {
-  background-color: rgba(220, 38, 38, 0.16) !important;
-  border-color: rgba(239, 68, 68, 0.42) !important;
-  color: #fecaca !important;
+  background-color: rgba(225, 29, 72, 0.16) !important;
+  border-color: rgba(244, 63, 94, 0.44) !important;
+  color: #fecdd3 !important;
 }
 body.motion-black-portal .bg-emerald-50,
 body.motion-black-portal .bg-emerald-50\/80 {
@@ -491,12 +528,12 @@ body.motion-black-portal .bg-emerald-50\/80 {
 }
 body.motion-black-portal .bg-amber-50 {
   background-color: rgba(245, 158, 11, 0.16) !important;
-  border-color: rgba(245, 158, 11, 0.4) !important;
+  border-color: rgba(245, 158, 11, 0.42) !important;
   color: #fde68a !important;
 }
 body.motion-black-portal .bg-rose-50 {
   background-color: rgba(244, 63, 94, 0.16) !important;
-  border-color: rgba(244, 63, 94, 0.4) !important;
+  border-color: rgba(244, 63, 94, 0.42) !important;
   color: #fecdd3 !important;
 }
 body.motion-black-portal .text-emerald-700,
@@ -517,8 +554,8 @@ body.motion-black-portal textarea::placeholder { color: #94a3b8 !important; }
 body.motion-black-portal input:not(.motion-bare-input):focus,
 body.motion-black-portal select:focus,
 body.motion-black-portal textarea:focus {
-  border-color: #ef4444 !important;
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.28) !important;
+  border-color: #f43f5e !important;
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.28) !important;
   outline: none;
 }
 
@@ -539,9 +576,9 @@ body.motion-black-portal #adminPartsTableWrap img {
 .modal-animate { animation: modalSlideIn 0.22s ease-out forwards; }
 
 ::-webkit-scrollbar { width: 7px; height: 7px; }
-::-webkit-scrollbar-track { background: #050608; }
-::-webkit-scrollbar-thumb { background: #262a38; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+::-webkit-scrollbar-track { background: #05060a; }
+::-webkit-scrollbar-thumb { background: #262b3b; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #e11d48; }
 
 #zoomViewport {
   touch-action: none;
@@ -556,15 +593,14 @@ body.motion-black-portal #adminPartsTableWrap img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-8k-truck-bg,
   .motion-marquee-track,
   .motion-reel-track,
   .motion-red-orb,
   .motion-hero-in,
   .motion-cmd-shell,
-  .hero-centerpiece-float,
   .spin-gear-cw,
-  .spin-gear-ccw,
-  .stage-scan-line {
+  .spin-gear-ccw {
     animation: none !important;
   }
   .motion-reveal { opacity: 1 !important; transform: none !important; }

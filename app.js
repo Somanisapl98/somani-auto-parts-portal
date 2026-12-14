@@ -2,19 +2,19 @@ const API_BASE = 'https://func-sapl-parts-api-dev-h6fsevdbe3gfg7cx.centralindia-
 
 const HERO_4K_SLIDES = [
   {
-    url: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=85&fm=webp',
+    url: 'assets/images/hero-tata-bg-8k.webp',
     kicker: 'Precision 4-Wheeler & Commercial Engines • Raipur HQ & 10 Branches'
   },
   {
-    url: 'https://images.unsplash.com/photo-1593142927747-8c1b758967a6?auto=format&fit=crop&w=1920&q=85&fm=webp',
+    url: 'assets/images/hero-tata-bg-8k.webp',
     kicker: 'Tata • Cummins • Holset • JOST • RSB • SKF • DRiV • Uno Minda'
   },
   {
-    url: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=85&fm=webp',
+    url: 'assets/images/hero-tata-bg-8k.webp',
     kicker: 'Heavy Commercial Trucks & 4-Wheeler OEM Spares • 27+ Years'
   },
   {
-    url: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1920&q=85&fm=webp',
+    url: 'assets/images/hero-tata-bg-8k.webp',
     kicker: 'Genuine Engine Spares, Heavy-Duty Oils & Legacy Illiquid Stock'
   }
 ];
@@ -134,7 +134,7 @@ function setHeroSlide(idx) {
       (_, i) => `
       <button type="button" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"
         class="h-1.5 rounded-full transition-all cursor-pointer ${
-          i === currentHeroIdx ? 'w-8 bg-red-600 shadow-[0_0_12px_rgba(239,68,68,0.85)]' : 'w-2.5 bg-white/30 hover:bg-white/60'
+          i === currentHeroIdx ? 'w-8 bg-gradient-to-r from-rose-500 to-orange-500 shadow-[0_0_14px_rgba(225,29,72,0.85)]' : 'w-2.5 bg-white/30 hover:bg-white/60'
         }">
       </button>`
     ).join('');
@@ -3558,7 +3558,7 @@ window.toggleCorporateMenu = toggleCorporateMenu;
 window.handleStaffSecretTap = handleStaffSecretTap;
 
 // ---------------------------------------------------------------------------
-// 8K AUTOMOTIVE MOTION ENGINE v4 (Canvas Speed-Streaks, 3D Tilt, Mobile Dock)
+// 8K AUTOMOTIVE MOTION ENGINE v5 (Full-Bleed Parallax, Molten Embers, 3D Tilt)
 // ---------------------------------------------------------------------------
 function heroQuickSearchSubmit(e) {
   if (e && e.preventDefault) e.preventDefault();
@@ -3592,13 +3592,13 @@ function initHeroSpeedCanvas() {
 
   let w = 0, h = 0;
   const isMobile = window.innerWidth < 768;
-  const particleCount = isMobile ? 22 : 42;
-  const streakCount = isMobile ? 5 : 10;
+  const particleCount = isMobile ? 24 : 46;
+  const streakCount = isMobile ? 5 : 11;
   const particles = [];
   const streaks = [];
 
   function resize() {
-    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 640 };
+    const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 680 };
     w = canvas.width = Math.max(320, Math.floor(rect.width));
     h = canvas.height = Math.max(320, Math.floor(rect.height));
   }
@@ -3606,23 +3606,25 @@ function initHeroSpeedCanvas() {
   window.addEventListener('resize', resize, { passive: true });
 
   for (let i = 0; i < particleCount; i++) {
+    const kind = Math.random();
     particles.push({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 0.9 + Math.random() * 2.1,
-      vx: 0.35 + Math.random() * 0.95,
-      vy: (Math.random() - 0.5) * 0.3,
-      red: Math.random() > 0.3,
-      a: 0.25 + Math.random() * 0.55
+      r: 0.9 + Math.random() * 2.2,
+      vx: 0.3 + Math.random() * 0.95,
+      vy: -0.15 - Math.random() * 0.35,
+      color: kind > 0.55 ? '225, 29, 72' : (kind > 0.2 ? '249, 115, 22' : '226, 232, 240'),
+      a: 0.28 + Math.random() * 0.58
     });
   }
   for (let i = 0; i < streakCount; i++) {
     streaks.push({
       x: Math.random() * w,
       y: 40 + Math.random() * Math.max(200, h - 80),
-      len: 75 + Math.random() * 160,
-      speed: 2.4 + Math.random() * 4.0,
-      a: 0.14 + Math.random() * 0.26
+      len: 85 + Math.random() * 170,
+      speed: 2.2 + Math.random() * 3.8,
+      warm: Math.random() > 0.45,
+      a: 0.14 + Math.random() * 0.25
     });
   }
 
@@ -3637,8 +3639,8 @@ function initHeroSpeedCanvas() {
         s.y = 30 + Math.random() * Math.max(180, h - 60);
       }
       const grad = ctx.createLinearGradient(s.x - s.len, s.y, s.x, s.y);
-      grad.addColorStop(0, 'rgba(239, 68, 68, 0)');
-      grad.addColorStop(0.75, `rgba(239, 68, 68, ${s.a})`);
+      grad.addColorStop(0, 'rgba(225, 29, 72, 0)');
+      grad.addColorStop(0.7, s.warm ? `rgba(249, 115, 22, ${s.a})` : `rgba(225, 29, 72, ${s.a})`);
       grad.addColorStop(1, `rgba(255, 255, 255, ${s.a * 1.15})`);
       ctx.strokeStyle = grad;
       ctx.lineWidth = 1.4;
@@ -3654,8 +3656,7 @@ function initHeroSpeedCanvas() {
       p.y += p.vy;
       if (p.x > w + 10) p.x = -10;
       if (p.y < -10) p.y = h + 10;
-      if (p.y > h + 10) p.y = -10;
-      ctx.fillStyle = p.red ? `rgba(239, 68, 68, ${p.a})` : `rgba(226, 232, 240, ${p.a * 0.65})`;
+      ctx.fillStyle = `rgba(${p.color}, ${p.a})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
@@ -3686,11 +3687,30 @@ function initMotionEffects() {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight + 120) el.classList.add('is-visible');
       });
-    }, 900);
+    }, 850);
   } else {
     reveals.forEach(el => el.classList.add('is-visible'));
   }
 
+  // Smooth desktop mouse-parallax on the full-bleed 8K TATA truck background
+  const heroSec = document.getElementById('top');
+  const heroBg = document.getElementById('heroTruckParallaxBg');
+  if (heroSec && heroBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroSec.addEventListener('pointermove', e => {
+      if (window.innerWidth < 1024) return;
+      const rect = heroSec.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) - 0.5;
+      const ny = ((e.clientY - rect.top) / rect.height) - 0.5;
+      heroBg.style.animation = 'none';
+      heroBg.style.transform = `scale(1.06) translate3d(${(-nx * 18).toFixed(1)}px, ${(-ny * 12).toFixed(1)}px, 0)`;
+    });
+    heroSec.addEventListener('pointerleave', () => {
+      heroBg.style.transform = '';
+      heroBg.style.animation = '';
+    });
+  }
+
+  // Interactive spotlight + subtle 3D perspective tilt on cards
   document.querySelectorAll('.motion-bento-card').forEach(card => {
     const isTilt = card.classList.contains('motion-tilt-card');
     card.addEventListener('pointermove', e => {
@@ -3700,8 +3720,8 @@ function initMotionEffects() {
       card.style.setProperty('--mx', `${x}px`);
       card.style.setProperty('--my', `${y}px`);
       if (isTilt && window.innerWidth >= 1024) {
-        const rx = ((y / rect.height) - 0.5) * -5.0;
-        const ry = ((x / rect.width) - 0.5) * 5.0;
+        const rx = ((y / rect.height) - 0.5) * -4.8;
+        const ry = ((x / rect.width) - 0.5) * 4.8;
         card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
       }
     });
@@ -3712,6 +3732,7 @@ function initMotionEffects() {
     }
   });
 
+  // Sticky header scroll elevation
   const hdr = document.getElementById('mainSiteHeader');
   if (hdr) {
     const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 18);
