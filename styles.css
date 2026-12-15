@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOMANI AUTO PVT. LTD. — 8K OBSIDIAN TITANIUM • CRIMSON • COPPER PORTAL (v8)
+   SOMANI AUTO PVT. LTD. — 8K OBSIDIAN TITANIUM • CRIMSON • COPPER PORTAL (v9)
    - Full-Bleed Seamless TATA Truck & Exploded Parts Hero Background (Zero Box!)
    - Bespoke Aesthetic Palette: Obsidian #05060A, Titanium Glass, Rose-Crimson #E11D48, Molten Copper #F97316
    - Zero Watermarks • Ultra-Clean Full-Bleed Background + Mobile Bottom Dock
@@ -560,6 +560,119 @@ body.motion-black-portal textarea:focus {
   border-color: #f43f5e !important;
   box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.28) !important;
   outline: none;
+}
+
+
+/* ==========================================================================
+   ADMIN & SHOP CATALOGUE TABLE ROW + LIGHT-HOVER CONTRAST FIX (v9)
+   Prevents white-on-white rows when hovering/selecting products in Admin or Shop
+   ========================================================================== */
+body.motion-black-portal #adminView table,
+body.motion-black-portal #shopPortalView table {
+  background-color: #10131c !important;
+  color: #f8fafc !important;
+}
+body.motion-black-portal #adminView thead,
+body.motion-black-portal #adminView thead tr,
+body.motion-black-portal #adminView thead th,
+body.motion-black-portal #shopPortalView thead,
+body.motion-black-portal #shopPortalView thead tr,
+body.motion-black-portal #shopPortalView thead th {
+  background-color: #0b0e16 !important;
+  color: #cbd5e1 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body.motion-black-portal #adminView tbody tr,
+body.motion-black-portal #shopPortalView tbody tr {
+  background-color: #10131c !important;
+  color: #f8fafc !important;
+  transition: background-color 0.16s ease;
+}
+body.motion-black-portal #adminView tbody tr:hover,
+body.motion-black-portal #shopPortalView tbody tr:hover {
+  background-color: #1c1624 !important;
+  color: #ffffff !important;
+}
+body.motion-black-portal #adminView tbody tr:hover > td,
+body.motion-black-portal #shopPortalView tbody tr:hover > td {
+  background-color: transparent !important;
+}
+/* Catch all pastel / light opacity variants (e.g. bg-slate-50/50, bg-blue-50/40, bg-white/90) */
+body.motion-black-portal #adminView [class*="bg-slate-50"],
+body.motion-black-portal #adminView [class*="bg-slate-100"],
+body.motion-black-portal #adminView [class*="bg-gray-50"],
+body.motion-black-portal #adminView [class*="bg-gray-100"],
+body.motion-black-portal #adminView .bg-white\/95,
+body.motion-black-portal #adminView .bg-white\/90,
+body.motion-black-portal #adminView .bg-white\/80,
+body.motion-black-portal #shopPortalView [class*="bg-slate-50"],
+body.motion-black-portal #shopPortalView [class*="bg-slate-100"],
+body.motion-black-portal #shopPortalView [class*="bg-gray-50"],
+body.motion-black-portal #shopPortalView [class*="bg-gray-100"],
+body.motion-black-portal #shopPortalView .bg-white\/95,
+body.motion-black-portal #shopPortalView .bg-white\/90,
+body.motion-black-portal #shopPortalView .bg-white\/80 {
+  background-color: #121622 !important;
+  color: #f8fafc !important;
+}
+body.motion-black-portal #adminView [class*="bg-blue-50"],
+body.motion-black-portal #adminView [class*="bg-orange-50"],
+body.motion-black-portal #shopPortalView [class*="bg-blue-50"],
+body.motion-black-portal #shopPortalView [class*="bg-orange-50"] {
+  background-color: rgba(225, 29, 72, 0.16) !important;
+  border-color: rgba(244, 63, 94, 0.44) !important;
+  color: #fecdd3 !important;
+}
+body.motion-black-portal #adminView [class*="bg-amber-50"],
+body.motion-black-portal #shopPortalView [class*="bg-amber-50"] {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(245, 158, 11, 0.42) !important;
+  color: #fde68a !important;
+}
+body.motion-black-portal #adminView [class*="bg-rose-50"],
+body.motion-black-portal #shopPortalView [class*="bg-rose-50"] {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+  border-color: rgba(244, 63, 94, 0.42) !important;
+  color: #fecdd3 !important;
+}
+body.motion-black-portal #adminView [class*="bg-emerald-50"],
+body.motion-black-portal #shopPortalView [class*="bg-emerald-50"] {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  color: #a7f3d0 !important;
+}
+/* Catch ALL light-hover button & row classes so nothing flashes white on hover */
+body.motion-black-portal :is(#adminView, #shopPortalView, #branchNetwork, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal, #adminPartActionModal) :is(
+  [class*="hover:bg-slate-50"],
+  [class*="hover:bg-slate-100"],
+  [class*="hover:bg-slate-200"],
+  [class*="hover:bg-gray-50"],
+  [class*="hover:bg-gray-100"],
+  [class*="hover:bg-white"]
+):hover {
+  background-color: #1f2436 !important;
+  color: #ffffff !important;
+}
+body.motion-black-portal :is(#adminView, #shopPortalView, #branchNetwork, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal, #adminPartActionModal) :is(
+  [class*="hover:bg-blue-50"],
+  [class*="hover:bg-blue-100"],
+  [class*="hover:bg-orange-50"],
+  [class*="hover:bg-amber-50"],
+  [class*="hover:bg-rose-50"],
+  [class*="hover:bg-rose-100"]
+):hover {
+  background-color: rgba(225, 29, 72, 0.28) !important;
+  color: #ffffff !important;
+}
+body.motion-black-portal :is(#adminView, #shopPortalView, #productDetailModal, #cartDrawer) [class*="hover:bg-emerald-50"]:hover {
+  background-color: rgba(16, 185, 129, 0.28) !important;
+  color: #ffffff !important;
+}
+/* Keep explicit logo pods crisp white even inside dark sections */
+body.motion-black-portal .sa-keep-white,
+body.motion-black-portal .sa-logo-pod {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
 }
 
 body.motion-black-portal #productGrid img,
