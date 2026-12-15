@@ -3740,6 +3740,22 @@ function initMotionEffects() {
     onScroll();
   }
 
+
+  // Auto-close navigation drawer on Escape key or clicking outside header/drawer
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      const dr = document.getElementById('corporateMenuDrawer');
+      if (dr && !dr.classList.contains('hidden')) dr.classList.add('hidden');
+    }
+  });
+  document.addEventListener('click', e => {
+    const dr = document.getElementById('corporateMenuDrawer');
+    const headerEl = document.getElementById('mainSiteHeader');
+    if (dr && !dr.classList.contains('hidden') && headerEl && !headerEl.contains(e.target)) {
+      dr.classList.add('hidden');
+    }
+  });
+
   initHeroSpeedCanvas();
 }
 

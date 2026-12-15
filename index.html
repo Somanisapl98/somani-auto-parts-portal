@@ -57,7 +57,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261214-8kmobile-v7" />
+  <link rel="stylesheet" href="styles.css?v=20261214-8kfix-v8" />
 </head>
 <body class="motion-black-portal bg-[#040406] text-slate-100 min-h-screen font-sans antialiased selection:bg-red-600 selection:text-white">
 
@@ -78,7 +78,7 @@
   <!-- ====================================================================== -->
   <!-- TOP UNO MINDA-STYLE SLEEK NAVIGATION BAR (MOBILE-COMPACT)              -->
   <!-- ====================================================================== -->
-  <header id="mainSiteHeader" class="motion-header sticky top-0 z-30 w-full">
+  <header id="mainSiteHeader" class="motion-header sticky top-0 z-50 w-full">
   <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-[56px] sm:h-[70px] flex items-center justify-between gap-2 overflow-hidden">
     <a href="#top" onclick="openCorporateHome();return false;" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-none group">
       <div class="sa-logo-pod bg-white border border-white/25 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-lg shadow-[0_0_22px_-6px_rgba(225,29,72,0.68)] shrink-0 flex items-center justify-center transition group-hover:scale-105">
@@ -104,7 +104,7 @@
       </div>
     </a>
 
-    <nav class="motion-nav-pill hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/12 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-200">
+    <nav class="motion-nav-pill hidden lg:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-200">
       <a href="#verticalsSection" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-rose-600/20 hover:text-white transition">Trucks &amp; 4W</a>
       <a href="#workflowSection" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-rose-600/20 hover:text-white transition">How It Works</a>
       <a href="#vendorPartners" onclick="openCorporateHome()" class="px-3.5 py-1.5 rounded-full hover:bg-rose-600/20 hover:text-white transition">OEM Brands</a>
@@ -131,7 +131,7 @@
     </div>
   </div>
 
-  <div id="corporateMenuDrawer" class="hidden fixed left-0 right-0 top-[56px] sm:top-[70px] z-40 border-b border-white/12 bg-[#07080f]/96 backdrop-blur-2xl shadow-2xl">
+  <div id="corporateMenuDrawer" class="hidden fixed left-0 right-0 top-[56px] sm:top-[70px] z-[60] border-b border-white/15 bg-[#07080f] backdrop-blur-2xl shadow-2xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
       <div class="space-y-2">
         <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-rose-400">Navigation</p>
@@ -183,7 +183,10 @@
 <!-- ====================================================================== -->
 <!-- SECTION 1: FULL-BLEED 8K TATA TRUCK & EXPLODED PARTS BACKGROUND HERO   -->
 <!-- ====================================================================== -->
-<section id="top" class="relative w-full min-h-[86vh] lg:min-h-[90vh] overflow-hidden bg-[#05060a] flex flex-col justify-between border-b border-white/10">
+<!-- ====================================================================== -->
+<!-- SECTION 1: FULL-BLEED 8K TATA TRUCK & EXPLODED PARTS BACKGROUND HERO   -->
+<!-- ====================================================================== -->
+<section id="top" class="relative w-full min-h-[82vh] lg:min-h-[calc(100vh-70px)] overflow-hidden bg-[#05060a] flex flex-col justify-between border-b border-white/10">
   <!-- FULL-BLEED SEAMLESS TATA TRUCK + EXPLODED PARTS 8K BACKGROUND (NO BOX!) -->
   <div id="heroTruckParallaxBg" class="hero-8k-truck-bg"></div>
 
@@ -206,7 +209,7 @@
   </svg>
 
   <!-- Main Open-Center Hero Grid (Left Copy • Transparent Center Showing Truck • Right Frosted Glass Card) -->
-  <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 pb-8 sm:pt-12 sm:pb-12 flex-1 flex items-center">
+  <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:pt-8 sm:pb-8 flex-1 flex items-center">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center w-full">
 
       <!-- LEFT COLUMN (5 cols): Mobile-Perfected Proportions, Non-Truncating Pill & Single-Row Quick Chips -->
@@ -254,11 +257,11 @@
           <!-- Sleek Single-Row Swipeable Chips on Mobile (Zero Messy Wrapping!) -->
           <div class="flex items-center gap-1.5 mt-2.5 text-[10.5px] sm:text-[11px] overflow-x-auto no-scrollbar pb-0.5">
             <span class="uppercase tracking-widest font-bold text-slate-400 shrink-0 mr-0.5">Quick:</span>
-            <button type="button" onclick="openShopPortalWithBrand('TATA')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Tata</button>
-            <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Cummins</button>
-            <button type="button" onclick="openShopPortalWithBrand('SKF')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">SKF</button>
-            <button type="button" onclick="openShopPortalWithPG('PG6')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Oils &amp; Lubes</button>
-            <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/18 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Holset</button>
+            <button type="button" onclick="openShopPortalWithBrand('TATA')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/20 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Tata</button>
+            <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/20 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Cummins</button>
+            <button type="button" onclick="openShopPortalWithBrand('SKF')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/20 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">SKF</button>
+            <button type="button" onclick="openShopPortalWithPG('PG6')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/20 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Oils &amp; Lubes</button>
+            <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="px-3 py-1 rounded-full bg-[#0c0e17]/85 hover:bg-rose-600/35 border border-white/20 hover:border-rose-400/70 text-white font-semibold shrink-0 backdrop-blur-md transition cursor-pointer">Holset</button>
           </div>
         </form>
 
@@ -268,7 +271,7 @@
             <span>Open Full Catalogue</span>
             <span>&rarr;</span>
           </button>
-          <button type="button" onclick="openDealerAuth('login')" class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-white/25 bg-[#0a0c14]/80 hover:bg-white/12 hover:border-amber-400/70 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.1em] backdrop-blur-md transition cursor-pointer">
+          <button type="button" onclick="openDealerAuth('login')" class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-white/25 bg-[#0a0c14]/80 hover:bg-white/10 hover:border-amber-400/70 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.1em] backdrop-blur-md transition cursor-pointer">
             <span>Dealer Net Pricing</span>
           </button>
         </div>
@@ -285,8 +288,8 @@
 
       <!-- RIGHT COLUMN (4 cols): Spacious Frosted Smoked-Titanium Telemetry Card -->
       <div class="lg:col-span-4 motion-hero-in motion-delay-3 z-20">
-        <div class="motion-bento-card motion-glass-telemetry motion-tilt-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/12 pb-3.5">
+        <div class="motion-bento-card motion-glass-telemetry motion-tilt-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/15 pb-3.5">
             <div class="min-w-0">
               <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-rose-400 block">Live Supply Telemetry</span>
               <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5 truncate">Somani Auto Supply Hub</h2>
@@ -323,15 +326,15 @@
           <div class="relative z-10 pt-1 space-y-2">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-300 block">Direct Stock Channels</span>
             <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="openShopPortalWithPG('PG1')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-rose-600 border border-white/12 hover:border-rose-400 text-xs font-bold text-white transition cursor-pointer">
+              <button type="button" onclick="openShopPortalWithPG('PG1')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-rose-600 border border-white/15 hover:border-rose-400 text-xs font-bold text-white transition cursor-pointer">
                 <span>Engine &amp; Gear</span>
                 <span>&rarr;</span>
               </button>
-              <button type="button" onclick="openShopPortalWithPG('PG6')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-rose-600 border border-white/12 hover:border-rose-400 text-xs font-bold text-white transition cursor-pointer">
+              <button type="button" onclick="openShopPortalWithPG('PG6')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-rose-600 border border-white/15 hover:border-rose-400 text-xs font-bold text-white transition cursor-pointer">
                 <span>Oils &amp; Lubes</span>
                 <span>&rarr;</span>
               </button>
-              <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-rose-600 border border-white/12 hover:border-rose-400 text-xs font-bold text-white transition cursor-pointer">
+              <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-rose-600 border border-white/15 hover:border-rose-400 text-xs font-bold text-white transition cursor-pointer">
                 <span>Tata Genuine</span>
                 <span>&rarr;</span>
               </button>
@@ -347,71 +350,71 @@
   </div>
 
   <!-- HERO BOTTOM OEM TICKER DOCK (Strictly 8 Authorized OEM Partners) -->
-  <div class="relative z-20 border-t border-rose-500/30 bg-[#070910]/88 backdrop-blur-xl py-3.5 shadow-[0_-10px_32px_-14px_rgba(225,29,72,0.55)]">
+  <div class="relative z-20 border-t border-rose-500/30 bg-[#070910]/90 backdrop-blur-xl py-3.5 shadow-[0_-10px_32px_-14px_rgba(225,29,72,0.55)]">
     <div class="motion-marquee-wrap max-w-[1440px] mx-auto px-2">
       <div class="motion-marquee-track">
-        <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/tata.png" alt="Tata Motors" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Tata Motors</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/cummins.jpg" alt="Cummins" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Cummins</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/holset.png" alt="Holset" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Holset Turbo</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('JOST')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('JOST')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/jost.jpg" alt="JOST" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">JOST</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('RSB')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('RSB')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/rsb.png" alt="RSB" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">RSB Axles</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('SKF')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('SKF')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/skf.png" alt="SKF Bearing" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">SKF Bearing</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('DRiV')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('DRiV')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod-dark w-11 h-7 rounded-md p-1 flex items-center justify-center"><img src="assets/images/vendors/driv.jpg" alt="DRiV" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">DRiV</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/unominda.jpg" alt="Uno Minda" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Uno Minda</span>
         </button>
         <!-- Clone Set B for Seamless Loop -->
-        <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('TATA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/tata.png" alt="Tata Motors" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Tata Motors</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('CUMMINS')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/cummins.jpg" alt="Cummins" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Cummins</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('HOLSET')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/holset.png" alt="Holset" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Holset Turbo</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('JOST')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('JOST')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/jost.jpg" alt="JOST" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">JOST</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('RSB')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('RSB')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/rsb.png" alt="RSB" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">RSB Axles</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('SKF')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('SKF')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/skf.png" alt="SKF Bearing" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">SKF Bearing</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('DRiV')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('DRiV')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod-dark w-11 h-7 rounded-md p-1 flex items-center justify-center"><img src="assets/images/vendors/driv.jpg" alt="DRiV" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">DRiV</span>
         </button>
-        <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/12 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
+        <button type="button" onclick="openShopPortalWithBrand('UNO MINDA')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#111420] border border-white/15 hover:border-rose-500/70 transition shrink-0 cursor-pointer">
           <span class="sa-logo-pod w-11 h-7 rounded-md bg-white p-1 flex items-center justify-center"><img src="assets/images/vendors/unominda.jpg" alt="Uno Minda" class="max-h-full max-w-full object-contain" /></span>
           <span class="text-xs font-extrabold uppercase tracking-wider text-white">Uno Minda</span>
         </button>
@@ -444,7 +447,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
       <div onclick="openShopPortalWithPG('PG1')" class="motion-reveal motion-bento-card motion-tilt-card lg:col-span-7 rounded-3xl p-5 sm:p-7 cursor-pointer group flex flex-col justify-between min-h-[250px] sm:min-h-[280px]">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1600&q=85&fm=webp" alt="Heavy Truck Precision Gears & Drivetrain" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-110 transition duration-700" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/72 to-[#05060a]/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/75 to-[#05060a]/20"></div>
         <div class="relative z-10 flex items-center justify-between">
           <span class="px-3 py-1 rounded-full bg-gradient-to-r from-rose-600 to-orange-600 text-white text-[10px] font-extrabold uppercase tracking-widest shadow-lg">Heavy Trucks &bull; HCV / MCV</span>
           <span class="px-2.5 py-0.5 rounded-md bg-black/70 border border-white/15 font-mono text-[11px] text-white">01 / PG1–PG5</span>
@@ -462,7 +465,7 @@
 
       <div onclick="openShopPortal()" class="motion-reveal motion-bento-card motion-tilt-card lg:col-span-5 rounded-3xl p-5 sm:p-7 cursor-pointer group flex flex-col justify-between min-h-[250px] sm:min-h-[280px]">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1600&q=85&fm=webp" alt="4-Wheeler Brakes, Bearings & Suspension" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-110 transition duration-700" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/72 to-[#05060a]/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/75 to-[#05060a]/20"></div>
         <div class="relative z-10 flex items-center justify-between">
           <span class="px-3 py-1 rounded-full bg-black/75 border border-white/25 text-white text-[10px] font-extrabold uppercase tracking-widest">4-Wheelers &amp; LCVs</span>
           <span class="px-2.5 py-0.5 rounded-md bg-black/70 border border-white/15 font-mono text-[11px] text-white">02 / ALL PGs</span>
@@ -480,7 +483,7 @@
 
       <div onclick="openShopPortalWithPG('PG6')" class="motion-reveal motion-bento-card motion-tilt-card lg:col-span-4 rounded-3xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between min-h-[225px] sm:min-h-[245px]">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1400&q=85&fm=webp" alt="Commercial Diesel Oils & Lubricants" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-110 transition duration-700" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/76 to-[#05060a]/22"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/75 to-[#05060a]/20"></div>
         <div class="relative z-10 flex items-center justify-between">
           <span class="px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-600 to-orange-600 text-white text-[10px] font-extrabold uppercase tracking-widest">Oils &amp; Lubes</span>
           <span class="px-2 py-0.5 rounded bg-black/70 border border-white/15 font-mono text-[11px] text-white">PG6</span>
@@ -494,7 +497,7 @@
 
       <div onclick="openShopPortal()" class="motion-reveal motion-bento-card motion-tilt-card lg:col-span-4 rounded-3xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between min-h-[225px] sm:min-h-[245px]">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1400&q=85&fm=webp" alt="Illiquid & Legacy Steel Auto Components" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-110 transition duration-700" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/76 to-[#05060a]/22"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/75 to-[#05060a]/20"></div>
         <div class="relative z-10 flex items-center justify-between">
           <span class="px-2.5 py-1 rounded-full bg-black/75 border border-white/25 text-white text-[10px] font-extrabold uppercase tracking-widest">Rare Stock</span>
           <span class="px-2 py-0.5 rounded bg-black/70 border border-white/15 font-mono text-[11px] text-white">READY</span>
@@ -508,7 +511,7 @@
 
       <div onclick="document.getElementById('branchNetwork').scrollIntoView({behavior:'smooth'})" class="motion-reveal motion-bento-card motion-tilt-card lg:col-span-4 rounded-3xl p-5 sm:p-6 cursor-pointer group flex flex-col justify-between min-h-[225px] sm:min-h-[245px]">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=85&fm=webp" alt="10-Branch Commercial Parts Warehouse" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-110 transition duration-700" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/76 to-[#05060a]/22"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#05060a] via-[#05060a]/75 to-[#05060a]/20"></div>
         <div class="relative z-10 flex items-center justify-between">
           <span class="px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-600 to-orange-600 text-white text-[10px] font-extrabold uppercase tracking-widest">CG &amp; MP Hub</span>
           <span class="px-2 py-0.5 rounded bg-black/70 border border-white/15 font-mono text-[11px] text-white">10 HUBS</span>
@@ -539,63 +542,63 @@
 
   <div class="motion-marquee-wrap">
     <div class="motion-reel-track">
-      <div onclick="openShopPortalWithPG('PG1')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG1')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1593142927747-8c1b758967a6?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Engine Block Assemblies" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">PG1 &bull; POWERTRAIN</span><p class="text-sm font-extrabold text-white">Diesel Engine Assemblies</p></div>
       </div>
-      <div onclick="openShopPortalWithPG('PG2')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG2')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="4-Wheeler Mechanical Systems" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">4-WHEELERS &bull; OEM</span><p class="text-sm font-extrabold text-white">Turbo &amp; Intake Systems</p></div>
       </div>
-      <div onclick="openShopPortalWithPG('PG3')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG3')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Precision Transmission Gears" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">PG3 &bull; DRIVELINE</span><p class="text-sm font-extrabold text-white">Gearbox &amp; Rear Axles</p></div>
       </div>
-      <div onclick="openShopPortalWithPG('PG6')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG6')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Heavy Duty Lubricants" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">PG6 &bull; LUBRICANTS</span><p class="text-sm font-extrabold text-white">Commercial Oils &amp; Coolants</p></div>
       </div>
-      <div onclick="openShopPortalWithBrand('TATA')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithBrand('TATA')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Highway Commercial Fleets" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">HEAVY FLEETS</span><p class="text-sm font-extrabold text-white">Highway &amp; Tipper Spares</p></div>
       </div>
-      <div onclick="openShopPortal()" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortal()" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="OEM Precision Parts" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">VERIFIED OEM</span><p class="text-sm font-extrabold text-white">Chassis &amp; Brake Systems</p></div>
       </div>
       <!-- Clone Set B -->
-      <div onclick="openShopPortalWithPG('PG1')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG1')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1593142927747-8c1b758967a6?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Engine Block Assemblies" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">PG1 &bull; POWERTRAIN</span><p class="text-sm font-extrabold text-white">Diesel Engine Assemblies</p></div>
       </div>
-      <div onclick="openShopPortalWithPG('PG2')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG2')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="4-Wheeler Mechanical Systems" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">4-WHEELERS &bull; OEM</span><p class="text-sm font-extrabold text-white">Turbo &amp; Intake Systems</p></div>
       </div>
-      <div onclick="openShopPortalWithPG('PG3')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG3')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Precision Transmission Gears" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">PG3 &bull; DRIVELINE</span><p class="text-sm font-extrabold text-white">Gearbox &amp; Rear Axles</p></div>
       </div>
-      <div onclick="openShopPortalWithPG('PG6')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithPG('PG6')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Heavy Duty Lubricants" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">PG6 &bull; LUBRICANTS</span><p class="text-sm font-extrabold text-white">Commercial Oils &amp; Coolants</p></div>
       </div>
-      <div onclick="openShopPortalWithBrand('TATA')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortalWithBrand('TATA')" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="Highway Commercial Fleets" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">HEAVY FLEETS</span><p class="text-sm font-extrabold text-white">Highway &amp; Tipper Spares</p></div>
       </div>
-      <div onclick="openShopPortal()" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/12 hover:border-rose-500/70 shrink-0 group cursor-pointer">
+      <div onclick="openShopPortal()" class="relative w-64 sm:w-80 h-40 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-rose-500/70 shrink-0 group cursor-pointer">
         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1000&q=85&fm=webp" alt="OEM Precision Parts" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3"><span class="text-[9px] font-mono uppercase text-amber-400 font-bold">VERIFIED OEM</span><p class="text-sm font-extrabold text-white">Chassis &amp; Brake Systems</p></div>
@@ -662,7 +665,7 @@
       <div class="lg:col-span-5 motion-reveal relative">
         <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-[#10131c] shadow-2xl aspect-[4/3] group">
           <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=85&fm=webp" alt="Somani Auto Commercial Parts Quality Inspection" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#05060a]/92 via-transparent to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#05060a]/90 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
             <div class="rounded-2xl bg-[#05060a]/90 border border-rose-500/50 backdrop-blur-md px-4 py-3">
               <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-rose-400 block">More Than</span>
@@ -1970,7 +1973,7 @@
     <div id="zoomThumbsBar" class="hidden px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar shrink-0"></div>
   </div>
 
-  <script src="app.js?v=20261214-8kmobile-v7"></script>
+  <script src="app.js?v=20261214-8kfix-v8"></script>
 <!-- Mobile Quick-Action Bottom Navigation Dock (Thumb-Friendly UX) -->
 <nav id="mobileBottomDock" aria-label="Mobile Quick Navigation" class="mobile-bottom-dock lg:hidden fixed bottom-0 left-0 right-0 z-30">
   <div class="grid grid-cols-4 h-[60px] max-w-md mx-auto">
