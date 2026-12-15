@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOMANI AUTO PVT. LTD. — 8K OBSIDIAN TITANIUM • CRIMSON • COPPER PORTAL (v9)
+   SOMANI AUTO PVT. LTD. — 8K OBSIDIAN TITANIUM • CRIMSON • COPPER PORTAL (v10)
    - Full-Bleed Seamless TATA Truck & Exploded Parts Hero Background (Zero Box!)
    - Bespoke Aesthetic Palette: Obsidian #05060A, Titanium Glass, Rose-Crimson #E11D48, Molten Copper #F97316
    - Zero Watermarks • Ultra-Clean Full-Bleed Background + Mobile Bottom Dock
@@ -564,9 +564,144 @@ body.motion-black-portal textarea:focus {
 
 
 /* ==========================================================================
-   ADMIN & SHOP CATALOGUE TABLE ROW + LIGHT-HOVER CONTRAST FIX (v9)
-   Prevents white-on-white rows when hovering/selecting products in Admin or Shop
+   UNIVERSAL DARK CONTRAST SHIELD — ALL MODALS, BADGES, MRP BOXES & TABLES (v10)
+   Fixes:
+   - Washed-out white-on-white brand badges (e.g. TATA pill in #productDetailModal)
+   - Light grey/silver MRP gradient box (bg-gradient-to-* from-slate-50/100/white)
+   - White-on-white hovered/highlighted rows in Admin & Shop Catalogue tables
+   - High-contrast links, badges & hover buttons across every modal & drawer
    ========================================================================== */
+body.motion-black-portal :is(
+  #adminView,
+  #shopPortalView,
+  #branchNetwork,
+  #productDetailModal,
+  #cartDrawer,
+  #dealerAuthModal,
+  #adminAuthModal,
+  #adminPartActionModal
+) :is(
+  [class*="bg-slate-50"],
+  [class*="bg-slate-100"],
+  [class*="bg-slate-200"],
+  [class*="bg-gray-50"],
+  [class*="bg-gray-100"],
+  [class*="bg-gray-200"],
+  [class*="bg-zinc-50"],
+  [class*="bg-zinc-100"],
+  [class*="bg-neutral-50"],
+  [class*="bg-neutral-100"],
+  [class*="bg-stone-50"],
+  [class*="bg-stone-100"],
+  [class*="bg-[#F8FAFC]"],
+  [class*="bg-[#F1F5F9]"],
+  [class*="bg-[#EFF6FF]"],
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-white\/75,
+  .bg-white\/70
+):not(.sa-keep-white):not(.sa-logo-pod) {
+  background-color: #141826 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Override light Tailwind gradients (e.g., MRP price box with from-slate-50 / from-white / from-blue-50) */
+body.motion-black-portal :is(
+  #adminView,
+  #shopPortalView,
+  #branchNetwork,
+  #productDetailModal,
+  #cartDrawer,
+  #dealerAuthModal,
+  #adminAuthModal,
+  #adminPartActionModal
+) :is(
+  [class*="from-white"],
+  [class*="from-slate-50"],
+  [class*="from-slate-100"],
+  [class*="from-slate-200"],
+  [class*="from-gray-50"],
+  [class*="from-gray-100"],
+  [class*="from-blue-50"],
+  [class*="from-sky-50"],
+  [class*="from-indigo-50"],
+  [class*="from-orange-50"],
+  [class*="from-amber-50"],
+  [class*="from-rose-50"],
+  [class*="from-emerald-50"]
+):not(.sa-keep-white):not(.sa-logo-pod) {
+  background: linear-gradient(145deg, #161a29 0%, #0d1019 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Tinted status & brand pills across ALL views & modals */
+body.motion-black-portal :is(#adminView, #shopPortalView, #branchNetwork, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal, #adminPartActionModal) :is(
+  [class*="bg-blue-50"],
+  [class*="bg-blue-100"],
+  [class*="bg-sky-50"],
+  [class*="bg-indigo-50"],
+  [class*="bg-orange-50"],
+  [class*="bg-orange-100"]
+) {
+  background-color: rgba(225, 29, 72, 0.18) !important;
+  background-image: none !important;
+  border-color: rgba(244, 63, 94, 0.45) !important;
+  color: #fecdd3 !important;
+}
+body.motion-black-portal :is(#adminView, #shopPortalView, #branchNetwork, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal, #adminPartActionModal) :is(
+  [class*="bg-amber-50"],
+  [class*="bg-amber-100"],
+  [class*="bg-yellow-50"]
+) {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  background-image: none !important;
+  border-color: rgba(245, 158, 11, 0.44) !important;
+  color: #fde68a !important;
+}
+body.motion-black-portal :is(#adminView, #shopPortalView, #branchNetwork, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal, #adminPartActionModal) :is(
+  [class*="bg-rose-50"],
+  [class*="bg-rose-100"],
+  [class*="bg-red-50"],
+  [class*="bg-red-100"]
+) {
+  background-color: rgba(244, 63, 94, 0.18) !important;
+  background-image: none !important;
+  border-color: rgba(244, 63, 94, 0.45) !important;
+  color: #fecdd3 !important;
+}
+body.motion-black-portal :is(#adminView, #shopPortalView, #branchNetwork, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal, #adminPartActionModal) :is(
+  [class*="bg-emerald-50"],
+  [class*="bg-emerald-100"],
+  [class*="bg-green-50"],
+  [class*="bg-green-100"]
+) {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  background-image: none !important;
+  border-color: rgba(16, 185, 129, 0.42) !important;
+  color: #a7f3d0 !important;
+}
+
+/* Crisp high-contrast links & accent text inside modals & tables */
+body.motion-black-portal :is(#adminView, #shopPortalView, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal) :is(
+  .text-brand-blue,
+  .text-blue-600,
+  .text-blue-700,
+  .text-blue-800,
+  .text-indigo-600,
+  .text-indigo-700
+) {
+  color: #fb7185 !important;
+}
+body.motion-black-portal :is(#adminView, #shopPortalView, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal) .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+/* Admin & Shop Tables: dark obsidian rows + dark crimson hover (zero white flash!) */
 body.motion-black-portal #adminView table,
 body.motion-black-portal #shopPortalView table {
   background-color: #10131c !important;
@@ -590,57 +725,14 @@ body.motion-black-portal #shopPortalView tbody tr {
 }
 body.motion-black-portal #adminView tbody tr:hover,
 body.motion-black-portal #shopPortalView tbody tr:hover {
-  background-color: #1c1624 !important;
+  background-color: #1e1728 !important;
   color: #ffffff !important;
 }
 body.motion-black-portal #adminView tbody tr:hover > td,
 body.motion-black-portal #shopPortalView tbody tr:hover > td {
   background-color: transparent !important;
 }
-/* Catch all pastel / light opacity variants (e.g. bg-slate-50/50, bg-blue-50/40, bg-white/90) */
-body.motion-black-portal #adminView [class*="bg-slate-50"],
-body.motion-black-portal #adminView [class*="bg-slate-100"],
-body.motion-black-portal #adminView [class*="bg-gray-50"],
-body.motion-black-portal #adminView [class*="bg-gray-100"],
-body.motion-black-portal #adminView .bg-white\/95,
-body.motion-black-portal #adminView .bg-white\/90,
-body.motion-black-portal #adminView .bg-white\/80,
-body.motion-black-portal #shopPortalView [class*="bg-slate-50"],
-body.motion-black-portal #shopPortalView [class*="bg-slate-100"],
-body.motion-black-portal #shopPortalView [class*="bg-gray-50"],
-body.motion-black-portal #shopPortalView [class*="bg-gray-100"],
-body.motion-black-portal #shopPortalView .bg-white\/95,
-body.motion-black-portal #shopPortalView .bg-white\/90,
-body.motion-black-portal #shopPortalView .bg-white\/80 {
-  background-color: #121622 !important;
-  color: #f8fafc !important;
-}
-body.motion-black-portal #adminView [class*="bg-blue-50"],
-body.motion-black-portal #adminView [class*="bg-orange-50"],
-body.motion-black-portal #shopPortalView [class*="bg-blue-50"],
-body.motion-black-portal #shopPortalView [class*="bg-orange-50"] {
-  background-color: rgba(225, 29, 72, 0.16) !important;
-  border-color: rgba(244, 63, 94, 0.44) !important;
-  color: #fecdd3 !important;
-}
-body.motion-black-portal #adminView [class*="bg-amber-50"],
-body.motion-black-portal #shopPortalView [class*="bg-amber-50"] {
-  background-color: rgba(245, 158, 11, 0.16) !important;
-  border-color: rgba(245, 158, 11, 0.42) !important;
-  color: #fde68a !important;
-}
-body.motion-black-portal #adminView [class*="bg-rose-50"],
-body.motion-black-portal #shopPortalView [class*="bg-rose-50"] {
-  background-color: rgba(244, 63, 94, 0.16) !important;
-  border-color: rgba(244, 63, 94, 0.42) !important;
-  color: #fecdd3 !important;
-}
-body.motion-black-portal #adminView [class*="bg-emerald-50"],
-body.motion-black-portal #shopPortalView [class*="bg-emerald-50"] {
-  background-color: rgba(16, 185, 129, 0.16) !important;
-  border-color: rgba(16, 185, 129, 0.4) !important;
-  color: #a7f3d0 !important;
-}
+
 /* Catch ALL light-hover button & row classes so nothing flashes white on hover */
 body.motion-black-portal :is(#adminView, #shopPortalView, #branchNetwork, #productDetailModal, #cartDrawer, #dealerAuthModal, #adminAuthModal, #adminPartActionModal) :is(
   [class*="hover:bg-slate-50"],
@@ -668,10 +760,12 @@ body.motion-black-portal :is(#adminView, #shopPortalView, #productDetailModal, #
   background-color: rgba(16, 185, 129, 0.28) !important;
   color: #ffffff !important;
 }
-/* Keep explicit logo pods crisp white even inside dark sections */
+
+/* Keep explicit vendor logo pods crisp white even inside dark sections */
 body.motion-black-portal .sa-keep-white,
 body.motion-black-portal .sa-logo-pod {
   background-color: #ffffff !important;
+  background-image: none !important;
   color: #0f172a !important;
 }
 

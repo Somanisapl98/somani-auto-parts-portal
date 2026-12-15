@@ -3558,8 +3558,131 @@ window.toggleCorporateMenu = toggleCorporateMenu;
 window.handleStaffSecretTap = handleStaffSecretTap;
 
 // ---------------------------------------------------------------------------
-// 8K AUTOMOTIVE MOTION ENGINE v5 (Full-Bleed Parallax, Molten Embers, 3D Tilt)
+// 8K AUTOMOTIVE MOTION & 4,000-USER SPEED ENGINE (v10)
+// - Visibility & Viewport-Aware 60fps Canvas (0% GPU burn in Shop/Admin/Off-screen)
+// - Safe Read-Through GET Response Cache (45s TTL) + In-Flight Deduplication
+// - Auto-Invalidation on POST/PUT/PATCH/DELETE or Manual Refresh/Sign-In
 // ---------------------------------------------------------------------------
+(function installHighScaleFetchCache() {
+  if (window.__SAPL_FETCH_CACHE_INSTALLED__) return;
+  window.__SAPL_FETCH_CACHE_INSTALLED__ = true;
+
+  const origFetch = window.fetch ? window.fetch.bind(window) : null;
+  if (!origFetch) return;
+
+  const CACHE_TTL_MS = 45000;
+  const MAX_ENTRIES = 80;
+  const cache = new Map();
+  const inflight = new Map();
+
+  function clearCatalogCache() {
+    cache.clear();
+  }
+  window.clearSaplApiCache = clearCatalogCache;
+
+  function isCacheablePublicGet(urlStr, init) {
+    const method = ((init && init.method) || 'GET').toUpperCase();
+    if (method !== 'GET') return false;
+    const low = String(urlStr || '').toLowerCase();
+    if (
+      low.includes('/auth') ||
+      low.includes('/login') ||
+      low.includes('/logout') ||
+      low.includes('/otp') ||
+      low.includes('/admin') ||
+      low.includes('/order') ||
+      low.includes('/enquir') ||
+      low.includes('/cart') ||
+      low.includes('/dealer') ||
+      low.includes('/profile') ||
+      low.includes('/me') ||
+      low.includes('nocache=')
+    ) {
+      return false;
+    }
+    return (
+      low.includes('/api/parts') ||
+      low.includes('/api/products') ||
+      low.includes('/api/catalog') ||
+      low.includes('/api/brands') ||
+      low.includes('/api/categories') ||
+      low.includes('/parts') ||
+      low.includes('/products')
+    );
+  }
+
+  function authKeySuffix(init) {
+    try {
+      let auth = '';
+      if (init && init.headers) {
+        if (typeof init.headers.get === 'function') {
+          auth = init.headers.get('Authorization') || init.headers.get('authorization') || '';
+        } else {
+          auth = init.headers.Authorization || init.headers.authorization || '';
+        }
+      }
+      const dealerState = localStorage.getItem('sapl_dealer_token') || localStorage.getItem('dealerToken') || '';
+      return '|' + (auth ? auth.slice(-12) : '') + '|' + (dealerState ? dealerState.slice(-12) : '');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  window.fetch = function saplAcceleratedFetch(input, init) {
+    const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+
+    // Any write/mutation immediately invalidates cached reads so Admin edits appear live instantly
+    if (method !== 'GET' && method !== 'HEAD') {
+      clearCatalogCache();
+      return origFetch(input, init);
+    }
+
+    if (!isCacheablePublicGet(urlStr, init)) {
+      return origFetch(input, init);
+    }
+
+    const key = urlStr + authKeySuffix(init);
+    const now = Date.now();
+    const hit = cache.get(key);
+    if (hit && now - hit.ts < CACHE_TTL_MS) {
+      return Promise.resolve(hit.response.clone());
+    }
+
+    if (inflight.has(key)) {
+      return inflight.get(key).then(res => res.clone());
+    }
+
+    const reqPromise = origFetch(input, init)
+      .then(res => {
+        if (res && res.ok) {
+          if (cache.size >= MAX_ENTRIES) {
+            const firstKey = cache.keys().next().value;
+            if (firstKey !== undefined) cache.delete(firstKey);
+          }
+          cache.set(key, { ts: Date.now(), response: res.clone() });
+        }
+        return res;
+      })
+      .finally(() => {
+        inflight.delete(key);
+      });
+
+    inflight.set(key, reqPromise);
+    return reqPromise.then(res => res.clone());
+  };
+
+  // Clear read cache when user explicitly clicks Refresh, Sign In, or Logout
+  document.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    const txt = (btn.textContent || '').toLowerCase();
+    if (txt.includes('refresh') || txt.includes('logout') || txt.includes('sign out') || txt.includes('save part')) {
+      clearCatalogCache();
+    }
+  }, true);
+})();
+
 function heroQuickSearchSubmit(e) {
   if (e && e.preventDefault) e.preventDefault();
   const inp = document.getElementById('heroQuickSearchInput');
@@ -3591,14 +3714,17 @@ function initHeroSpeedCanvas() {
   if (!ctx) return;
 
   let w = 0, h = 0;
+  let rafId = null;
+  let inViewport = true;
   const isMobile = window.innerWidth < 768;
-  const particleCount = isMobile ? 24 : 46;
-  const streakCount = isMobile ? 5 : 11;
+  const particleCount = isMobile ? 18 : 38;
+  const streakCount = isMobile ? 4 : 9;
   const particles = [];
   const streaks = [];
 
   function resize() {
     const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 680 };
+    if (rect.width < 10 || rect.height < 10) return;
     w = canvas.width = Math.max(320, Math.floor(rect.width));
     h = canvas.height = Math.max(320, Math.floor(rect.height));
   }
@@ -3608,27 +3734,36 @@ function initHeroSpeedCanvas() {
   for (let i = 0; i < particleCount; i++) {
     const kind = Math.random();
     particles.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.9 + Math.random() * 2.2,
-      vx: 0.3 + Math.random() * 0.95,
+      x: Math.random() * (w || 1200),
+      y: Math.random() * (h || 680),
+      r: 0.9 + Math.random() * 2.1,
+      vx: 0.3 + Math.random() * 0.9,
       vy: -0.15 - Math.random() * 0.35,
       color: kind > 0.55 ? '225, 29, 72' : (kind > 0.2 ? '249, 115, 22' : '226, 232, 240'),
-      a: 0.28 + Math.random() * 0.58
+      a: 0.28 + Math.random() * 0.55
     });
   }
   for (let i = 0; i < streakCount; i++) {
     streaks.push({
-      x: Math.random() * w,
-      y: 40 + Math.random() * Math.max(200, h - 80),
-      len: 85 + Math.random() * 170,
-      speed: 2.2 + Math.random() * 3.8,
+      x: Math.random() * (w || 1200),
+      y: 40 + Math.random() * Math.max(200, (h || 680) - 80),
+      len: 85 + Math.random() * 160,
+      speed: 2.2 + Math.random() * 3.6,
       warm: Math.random() > 0.45,
-      a: 0.14 + Math.random() * 0.25
+      a: 0.14 + Math.random() * 0.24
     });
   }
 
+  function isHeroActive() {
+    if (document.hidden || !inViewport) return false;
+    const fp = document.getElementById('corporateFrontPage');
+    if (fp && fp.classList.contains('hidden')) return false;
+    return canvas.offsetParent !== null;
+  }
+
   function frame() {
+    rafId = null;
+    if (!isHeroActive()) return;
     ctx.clearRect(0, 0, w, h);
 
     for (let i = 0; i < streaks.length; i++) {
@@ -3662,9 +3797,33 @@ function initHeroSpeedCanvas() {
       ctx.fill();
     }
 
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+
+  function syncLoop() {
+    if (isHeroActive() && !rafId) {
+      resize();
+      rafId = requestAnimationFrame(frame);
+    } else if (!isHeroActive() && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    const heroIo = new IntersectionObserver(entries => {
+      inViewport = !!(entries[0] && entries[0].isIntersecting);
+      syncLoop();
+    }, { threshold: 0.02 });
+    heroIo.observe(canvas);
+  }
+
+  document.addEventListener('visibilitychange', syncLoop);
+  const fp = document.getElementById('corporateFrontPage');
+  if (fp && 'MutationObserver' in window) {
+    new MutationObserver(syncLoop).observe(fp, { attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  syncLoop();
 }
 
 function initMotionEffects() {
@@ -3739,7 +3898,6 @@ function initMotionEffects() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
-
 
   // Auto-close navigation drawer on Escape key or clicking outside header/drawer
   document.addEventListener('keydown', e => {
