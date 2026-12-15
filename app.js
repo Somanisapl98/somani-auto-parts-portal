@@ -3564,19 +3564,30 @@ window.handleStaffSecretTap = handleStaffSecretTap;
 // - Auto-Invalidation on POST/PUT/PATCH/DELETE or Manual Refresh/Sign-In
 // ---------------------------------------------------------------------------
 (function installHighScaleFetchCache() {
-  if (window.__SAPL_FETCH_CACHE_INSTALLED__) return;
-  window.__SAPL_FETCH_CACHE_INSTALLED__ = true;
+  if (window.__SAPL_FETCH_CACHE_V11__) return;
+  window.__SAPL_FETCH_CACHE_V11__ = true;
 
   const origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (!origFetch) return;
 
-  const CACHE_TTL_MS = 45000;
+  const API_PARTS_URL = 'https://func-sapl-parts-api-dev-h6fsevdbe3gfg7cx.centralindia-01.azurewebsites.net/api/parts';
+  const FRESH_TTL_MS = 60000;      // Serve straight from cache for 60s
+  const SWR_TTL_MS = 300000;       // Serve stale + refresh silently in background up to 5 min
   const MAX_ENTRIES = 80;
+  const SS_PREFIX = 'sapl_swr_v11:';
   const cache = new Map();
   const inflight = new Map();
 
   function clearCatalogCache() {
     cache.clear();
+    try {
+      const toDel = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k && k.startsWith(SS_PREFIX)) toDel.push(k);
+      }
+      toDel.forEach(k => sessionStorage.removeItem(k));
+    } catch (_) {}
   }
   window.clearSaplApiCache = clearCatalogCache;
 
@@ -3596,6 +3607,7 @@ window.handleStaffSecretTap = handleStaffSecretTap;
       low.includes('/dealer') ||
       low.includes('/profile') ||
       low.includes('/me') ||
+      low.includes('/manage/') ||
       low.includes('nocache=')
     ) {
       return false;
@@ -3605,9 +3617,7 @@ window.handleStaffSecretTap = handleStaffSecretTap;
       low.includes('/api/products') ||
       low.includes('/api/catalog') ||
       low.includes('/api/brands') ||
-      low.includes('/api/categories') ||
-      low.includes('/parts') ||
-      low.includes('/products')
+      low.includes('/api/categories')
     );
   }
 
@@ -3628,11 +3638,69 @@ window.handleStaffSecretTap = handleStaffSecretTap;
     }
   }
 
+  function readSessionEntry(key) {
+    try {
+      const raw = sessionStorage.getItem(SS_PREFIX + key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.ts !== 'number' || typeof parsed.body !== 'string') return null;
+      if (Date.now() - parsed.ts > SWR_TTL_MS) {
+        sessionStorage.removeItem(SS_PREFIX + key);
+        return null;
+      }
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeSessionEntry(key, body, contentType) {
+    try {
+      if (body.length > 600000) return; // Cap at ~600 KB per entry
+      sessionStorage.setItem(
+        SS_PREFIX + key,
+        JSON.stringify({ ts: Date.now(), body: body, ct: contentType || 'application/json; charset=utf-8' })
+      );
+    } catch (_) {}
+  }
+
+  function buildResponse(entry) {
+    return new Response(entry.body, {
+      status: 200,
+      headers: { 'Content-Type': entry.ct || 'application/json; charset=utf-8', 'X-SAPL-Cache': 'HIT' }
+    });
+  }
+
+  function fetchAndStore(key, input, init) {
+    if (inflight.has(key)) return inflight.get(key);
+    const reqPromise = origFetch(input, init)
+      .then(res => {
+        if (res && res.ok) {
+          const ct = res.headers.get('content-type') || 'application/json; charset=utf-8';
+          const cloneForCache = res.clone();
+          cloneForCache.text().then(body => {
+            if (cache.size >= MAX_ENTRIES) {
+              const firstKey = cache.keys().next().value;
+              if (firstKey !== undefined) cache.delete(firstKey);
+            }
+            const entry = { ts: Date.now(), body: body, ct: ct };
+            cache.set(key, entry);
+            writeSessionEntry(key, body, ct);
+          }).catch(() => {});
+        }
+        return res;
+      })
+      .finally(() => {
+        inflight.delete(key);
+      });
+    inflight.set(key, reqPromise);
+    return reqPromise;
+  }
+
   window.fetch = function saplAcceleratedFetch(input, init) {
     const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
     const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
 
-    // Any write/mutation immediately invalidates cached reads so Admin edits appear live instantly
     if (method !== 'GET' && method !== 'HEAD') {
       clearCatalogCache();
       return origFetch(input, init);
@@ -3644,43 +3712,52 @@ window.handleStaffSecretTap = handleStaffSecretTap;
 
     const key = urlStr + authKeySuffix(init);
     const now = Date.now();
-    const hit = cache.get(key);
-    if (hit && now - hit.ts < CACHE_TTL_MS) {
-      return Promise.resolve(hit.response.clone());
+    let hit = cache.get(key);
+    if (!hit) {
+      hit = readSessionEntry(key);
+      if (hit) cache.set(key, hit);
     }
 
-    if (inflight.has(key)) {
-      return inflight.get(key).then(res => res.clone());
+    if (hit) {
+      const age = now - hit.ts;
+      if (age < FRESH_TTL_MS) {
+        return Promise.resolve(buildResponse(hit));
+      }
+      if (age < SWR_TTL_MS) {
+        // Stale-while-revalidate: instant response now + silent background refresh
+        fetchAndStore(key, input, init).catch(() => {});
+        return Promise.resolve(buildResponse(hit));
+      }
     }
 
-    const reqPromise = origFetch(input, init)
-      .then(res => {
-        if (res && res.ok) {
-          if (cache.size >= MAX_ENTRIES) {
-            const firstKey = cache.keys().next().value;
-            if (firstKey !== undefined) cache.delete(firstKey);
-          }
-          cache.set(key, { ts: Date.now(), response: res.clone() });
-        }
-        return res;
-      })
-      .finally(() => {
-        inflight.delete(key);
-      });
-
-    inflight.set(key, reqPromise);
-    return reqPromise.then(res => res.clone());
+    return fetchAndStore(key, input, init).then(res => res.clone());
   };
 
-  // Clear read cache when user explicitly clicks Refresh, Sign In, or Logout
+  // Clear cache immediately on Refresh, Save, Sign In, or Logout clicks
   document.addEventListener('click', e => {
     const btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
     const txt = (btn.textContent || '').toLowerCase();
-    if (txt.includes('refresh') || txt.includes('logout') || txt.includes('sign out') || txt.includes('save part')) {
+    if (
+      txt.includes('refresh') ||
+      txt.includes('logout') ||
+      txt.includes('sign out') ||
+      txt.includes('save part') ||
+      txt.includes('remove')
+    ) {
       clearCatalogCache();
     }
   }, true);
+
+  // Idle background prefetch of public /api/parts so opening Catalogue is instantaneous
+  window.addEventListener('load', () => {
+    const schedule = window.requestIdleCallback || (fn => setTimeout(fn, 900));
+    schedule(() => {
+      try {
+        window.fetch(API_PARTS_URL).catch(() => {});
+      } catch (_) {}
+    });
+  }, { once: true });
 })();
 
 function heroQuickSearchSubmit(e) {

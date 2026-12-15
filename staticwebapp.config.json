@@ -9,7 +9,8 @@
       "*.png",
       "*.jpg",
       "*.svg",
-      "*.ico"
+      "*.ico",
+      "*.webp"
     ]
   },
   "responseOverrides": {
